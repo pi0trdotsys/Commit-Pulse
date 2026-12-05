@@ -22,16 +22,16 @@
 ## O projekcie
 
 **Commit Pulse** to widget 2×1 na ekran główny Androida, który pokazuje Twoją
-codzienną aktywność programistyczną na GitHubie — dokładnie tak, jak
+codzienną aktywność programistyczną na GitHubie - dokładnie tak, jak
 kontribution graph na GitHubie, ale zawsze na wyciągnięcie kciuka, bez
 odpalania przeglądarki.
 
 Repozytorium zawiera dwie realizacje tego samego pomysłu:
 
-- **web makieta** (`src/`) — interaktywny prototyp w TanStack Start + React,
+- **web makieta** (`src/`) - interaktywny prototyp w TanStack Start + React,
   służący do projektowania wyglądu widgetu i aplikacji konfiguracyjnej na
   fikcyjnych danych,
-- **natywna aplikacja Android** (`android/`) — pełnoprawny port w Kotlinie:
+- **natywna aplikacja Android** (`android/`) - pełnoprawny port w Kotlinie:
   prawdziwy widget (Jetpack Glance) zasilany realnymi danymi z GitHub GraphQL
   API, plus aplikacja konfiguracyjna w Jetpack Compose.
 
@@ -42,7 +42,7 @@ liczby.
 
 ## Zrzuty ekranu
 
-#### Widget — 5 trybów wizualizacji
+#### Widget - 5 trybów wizualizacji
 
 <img src="docs/assets/widget-modes.svg" alt="Tryby widgetu: heatmapa, sparkline, licznik, pierścień celu, heatmapa 30 dni" width="100%" />
 
@@ -50,7 +50,7 @@ liczby.
 
 <img src="docs/assets/app-screens.svg" alt="Cztery ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto" width="100%" />
 
-> Zrzuty ekranu są wektorowymi (SVG) rekonstrukcjami rzeczywistego UI —
+> Zrzuty ekranu są wektorowymi (SVG) rekonstrukcjami rzeczywistego UI -
 > zbudowanymi z tych samych tokenów kolorów co produkcyjny kod, żeby README
 > renderowało się ostro na każdym ekranie i w każdym motywie.
 
@@ -66,7 +66,7 @@ liczby.
 | 🎨 **3 palety kolorów** | GitHub green / Mono / Custom amber |
 | 🔐 **Prawdziwe dane** | GitHub GraphQL (`contributionsCollection`), token szyfrowany w Android Keystore |
 | 🔔 **Powiadomienia** | Cotygodniowe podsumowanie, alert zagrożonej serii, alert osiągniętego celu |
-| ⏱️ **Auto-odświeżanie** | WorkManager w tle — co 15 min / 1 godz. / 6 godz. |
+| ⏱️ **Auto-odświeżanie** | WorkManager w tle - co 15 min / 1 godz. / 6 godz. |
 
 ## Technologie
 
@@ -98,7 +98,7 @@ cd android
 
 APK trafia do `android/app/build/outputs/apk/debug/app-debug.apk`. Do
 zalogowania w zakładce **Konto** potrzebny jest GitHub Personal Access Token
-(classic) ze scope `read:user` — token jest szyfrowany lokalnie i nigdy nie
+(classic) ze scope `read:user` - token jest szyfrowany lokalnie i nigdy nie
 opuszcza urządzenia poza wywołaniami do `api.github.com`.
 
 ## Status projektu
@@ -107,7 +107,7 @@ Aktywny.
 
 ## Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT - zobacz [LICENSE](LICENSE).
 
 ## Architektura
 
@@ -133,11 +133,11 @@ MIT — zobacz [LICENSE](LICENSE).
 ## Znane ograniczenia
 
 - GitHub GraphQL zwraca łączną liczbę kontrybucji (commity + PR-y + review'y +
-  issues) w rozbiciu dziennym — bez podziału per typ, stąd przełączniki
+  issues) w rozbiciu dziennym - bez podziału per typ, stąd przełączniki
   „Pull requesty” / „Review'y” w zakładce Konto są na razie tylko wizualne.
 - Logowanie działa przez Personal Access Token; przycisk OAuth z makiety nie
   jest podłączony (wymagałby własnego backendu do wymiany client secret).
-- Ustawienia widgetu są globalne dla całej aplikacji — nie ma osobnej
+- Ustawienia widgetu są globalne dla całej aplikacji - nie ma osobnej
   konfiguracji per instancja widgetu, zgodnie z pierwotną makietą.
 
 ---
