@@ -21,18 +21,18 @@
 
 ## About
 
-**Commit Pulse** is a 2×1 Android home-screen widget that shows your daily coding activity on GitHub — exactly like GitHub's contribution graph, but always within thumb's reach, without opening a browser.
+**Commit Pulse** is a 2×1 Android home-screen widget that shows your daily coding activity on GitHub - exactly like GitHub's contribution graph, but always within thumb's reach, without opening a browser.
 
 The repository contains two implementations of the same idea:
 
-- **web mockup** (`src/`) — an interactive prototype in TanStack Start + React, used to design the look of the widget and the settings app on fictional data,
-- **native Android app** (`android/`) — a full port in Kotlin: a real widget (Jetpack Glance) fed with real data from the GitHub GraphQL API, plus a settings app in Jetpack Compose.
+- **web mockup** (`src/`) - an interactive prototype in TanStack Start + React, used to design the look of the widget and the settings app on fictional data,
+- **native Android app** (`android/`) - a full port in Kotlin: a real widget (Jetpack Glance) fed with real data from the GitHub GraphQL API, plus a settings app in Jetpack Compose.
 
 The design is built around one question: *how do you fit the rhythm of your work into a 2×1 tile without losing legibility?* Hence five visualisation modes, a colour palette based on oklch and typography that favours large, expressive numbers.
 
 ## Screenshots
 
-#### Widget — 5 visualisation modes
+#### Widget - 5 visualisation modes
 
 <img src="docs/assets/widget-modes.svg" alt="Widget modes: heatmap, sparkline, counter, goal ring, 30-day heatmap" width="100%" />
 
@@ -40,7 +40,7 @@ The design is built around one question: *how do you fit the rhythm of your work
 
 <img src="docs/assets/app-screens.svg" alt="Four app screens: preview, personalisation, notifications, account" width="100%" />
 
-> The screenshots are vector (SVG) reconstructions of the real UI — built from the same colour tokens as the production code, so the README renders sharply on every screen and in every theme.
+> The screenshots are vector (SVG) reconstructions of the real UI - built from the same colour tokens as the production code, so the README renders sharply on every screen and in every theme.
 
 ## Features
 
@@ -54,7 +54,7 @@ The design is built around one question: *how do you fit the rhythm of your work
 | 🎨 **3 colour palettes** | GitHub green / Mono / Custom amber |
 | 🔐 **Real data** | GitHub GraphQL (`contributionsCollection`), token encrypted in the Android Keystore |
 | 🔔 **Notifications** | Weekly summary, streak-at-risk alert, goal-reached alert |
-| ⏱️ **Auto-refresh** | WorkManager in the background — every 15 min / 1 h / 6 h |
+| ⏱️ **Auto-refresh** | WorkManager in the background - every 15 min / 1 h / 6 h |
 
 ## Tech stack
 
@@ -84,7 +84,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-The APK ends up in `android/app/build/outputs/apk/debug/app-debug.apk`. To sign in on the **Account** tab you need a GitHub Personal Access Token (classic) with the `read:user` scope — the token is encrypted locally and never leaves the device except in calls to `api.github.com`.
+The APK ends up in `android/app/build/outputs/apk/debug/app-debug.apk`. To sign in on the **Account** tab you need a GitHub Personal Access Token (classic) with the `read:user` scope - the token is encrypted locally and never leaves the device except in calls to `api.github.com`.
 
 ## Project status
 
@@ -92,7 +92,7 @@ Active.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Architecture
 
@@ -117,9 +117,9 @@ MIT — see [LICENSE](LICENSE).
 
 ## Known limitations
 
-- GitHub GraphQL returns the total number of contributions (commits + PRs + reviews + issues) broken down by day — with no split per type, so the "Pull requests" / "Reviews" switches on the Account tab are visual only for now.
+- GitHub GraphQL returns the total number of contributions (commits + PRs + reviews + issues) broken down by day - with no split per type, so the "Pull requests" / "Reviews" switches on the Account tab are visual only for now.
 - Sign-in works through a Personal Access Token; the OAuth button from the mockup is not wired up (it would need a backend of its own to exchange the client secret).
-- Widget settings are global for the whole app — there is no separate configuration per widget instance, as in the original mockup.
+- Widget settings are global for the whole app - there is no separate configuration per widget instance, as in the original mockup.
 
 ---
 
