@@ -28,9 +28,7 @@ function Delta({ accent, compact }: { accent: string; compact?: boolean }) {
     >
       <span className="text-[9px]">{arrow}</span>
       <span className="font-semibold">{wow.label}</span>
-      {!compact && (
-        <span className="text-widget-muted text-[10px]">vs ub. tydz.</span>
-      )}
+      {!compact && <span className="text-widget-muted text-[10px]">vs ub. tydz.</span>}
     </span>
   );
 }
@@ -81,7 +79,9 @@ export function Sparkline({
   const max = Math.max(maxOf(days), 1);
   const step = width / Math.max(days.length - 1, 1);
   const pts = days.map((d, i) => [i * step, height - (d.count / max) * (height - 3) - 1.5]);
-  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const line = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+    .join(" ");
   const area = `${line} L${width},${height} L0,${height} Z`;
   return (
     <svg width={width} height={height} className="overflow-visible">
@@ -108,7 +108,14 @@ export function GoalRing({
   const pct = Math.min(value / Math.max(goal, 1), 1);
   return (
     <svg width={size} height={size} className="-rotate-90">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={4} stroke="oklch(0.32 0.01 250)" />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        strokeWidth={4}
+        stroke="oklch(0.32 0.01 250)"
+      />
       <circle
         cx={size / 2}
         cy={size / 2}
@@ -160,12 +167,19 @@ export function WidgetPreview({
           <>
             <div className="flex items-start justify-between">
               <div className="flex items-baseline gap-1.5">
-                <span className="font-display text-[30px] leading-[0.8] tracking-tight">{today}</span>
-                <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">dziś</span>
+                <span className="font-display text-[30px] leading-[0.8] tracking-tight">
+                  {today}
+                </span>
+                <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">
+                  dziś
+                </span>
               </div>
               <span
                 className="flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold"
-                style={{ background: `color-mix(in oklab, ${pal.accent} 18%, transparent)`, color: pal.accent }}
+                style={{
+                  background: `color-mix(in oklab, ${pal.accent} 18%, transparent)`,
+                  color: pal.accent,
+                }}
               >
                 <Flame className="size-2.5" strokeWidth={2.4} /> {st}d
               </span>
@@ -179,8 +193,12 @@ export function WidgetPreview({
           <>
             <div className="flex items-start justify-between">
               <div className="flex items-baseline gap-1.5">
-                <span className="font-display text-[30px] leading-[0.8] tracking-tight">{today}</span>
-                <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">dziś</span>
+                <span className="font-display text-[30px] leading-[0.8] tracking-tight">
+                  {today}
+                </span>
+                <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">
+                  dziś
+                </span>
               </div>
               <Delta accent={pal.accent} compact />
             </div>
@@ -191,7 +209,9 @@ export function WidgetPreview({
         {settings.mode === "counter" && (
           <div className="flex h-full flex-col justify-center gap-1">
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-[44px] leading-[0.78] tracking-tight">{today}</span>
+              <span className="font-display text-[44px] leading-[0.78] tracking-tight">
+                {today}
+              </span>
               <span className="text-widget-muted text-[9px] uppercase leading-tight tracking-[0.14em]">
                 commitów
                 <br />
@@ -211,9 +231,7 @@ export function WidgetPreview({
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-semibold">
-                cel {settings.goal}/dzień
-              </span>
+              <span className="text-[10px] font-semibold">cel {settings.goal}/dzień</span>
               <Delta accent={pal.accent} />
               <span className="text-widget-muted flex items-center gap-1 text-[9px]">
                 <Flame className="size-2.5" strokeWidth={2.4} /> seria {st} dni
@@ -225,7 +243,9 @@ export function WidgetPreview({
         {settings.mode === "heatmap30" && (
           <div className="flex h-full flex-col justify-center gap-2">
             <div className="flex items-center justify-between">
-              <span className="text-widget-muted text-[9px] uppercase tracking-[0.16em]">30 dni</span>
+              <span className="text-widget-muted text-[9px] uppercase tracking-[0.16em]">
+                30 dni
+              </span>
               <Delta accent={pal.accent} compact />
             </div>
             <HeatmapStrip days={days} heat={pal.heat} size={4.4} gap={1.6} radius={1} />

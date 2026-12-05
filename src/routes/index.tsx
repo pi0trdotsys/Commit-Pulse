@@ -70,7 +70,15 @@ function Chip({
   );
 }
 
-function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+function Section({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="space-y-3">
       <div>
@@ -102,19 +110,15 @@ function Index() {
               Commit&nbsp;Pulse
             </h1>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-              Heatmapa 14 dni + duża liczba commitów dzisiaj + seria w rogu, a pod spodem
-              porównanie tydzień do tygodnia. Reszta trybów przełączalna w aplikacji.
+              Heatmapa 14 dni + duża liczba commitów dzisiaj + seria w rogu, a pod spodem porównanie
+              tydzień do tygodnia. Reszta trybów przełączalna w aplikacji.
             </p>
           </div>
           <div className="flex gap-6 text-right">
             <Stat label="dziś" value={String(todayCount())} />
             <Stat label="seria" value={`${streak()} dni`} />
             <Stat label="7 dni" value={String(sum(lastN(HISTORY, 7)))} />
-            <Stat
-              label="w/w"
-              value={wow.label}
-              accent={wow.direction === "down" ? "down" : "up"}
-            />
+            <Stat label="w/w" value={wow.label} accent={wow.direction === "down" ? "down" : "up"} />
           </div>
         </div>
       </header>
@@ -143,7 +147,10 @@ function Index() {
             </PhoneFrame>
 
             <div className="space-y-4">
-              <Section title="Tryb wizualizacji" hint="Kliknij, żeby zobaczyć podmianę na ekranie głównym.">
+              <Section
+                title="Tryb wizualizacji"
+                hint="Kliknij, żeby zobaczyć podmianę na ekranie głównym."
+              >
                 <div className="space-y-3">
                   {MODES.map((m) => (
                     <button
@@ -269,7 +276,10 @@ function Index() {
             </PhoneFrame>
 
             <div className="space-y-8">
-              <Section title="Podsumowanie tygodnia" hint="Wysyłane po zamknięciu minionego tygodnia.">
+              <Section
+                title="Podsumowanie tygodnia"
+                hint="Wysyłane po zamknięciu minionego tygodnia."
+              >
                 <Card className="flex flex-row items-center justify-between p-4">
                   <Label htmlFor="digest" className="text-sm">
                     Włącz cotygodniowe podsumowanie
@@ -286,7 +296,11 @@ function Index() {
                     <Label className="text-xs text-muted-foreground">Dzień</Label>
                     <div className="flex gap-1.5">
                       {["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"].map((d, i) => (
-                        <Chip key={d} active={s.digestDay === i + 1} onClick={() => set("digestDay", i + 1)}>
+                        <Chip
+                          key={d}
+                          active={s.digestDay === i + 1}
+                          onClick={() => set("digestDay", i + 1)}
+                        >
                           {d}
                         </Chip>
                       ))}
@@ -312,21 +326,35 @@ function Index() {
                         Ping o 20:00, jeśli dziś brak commita.
                       </p>
                     </div>
-                    <Switch checked={s.alertStreak} onCheckedChange={(v) => set("alertStreak", v)} />
+                    <Switch
+                      checked={s.alertStreak}
+                      onCheckedChange={(v) => set("alertStreak", v)}
+                    />
                   </div>
                   <div className="flex items-center justify-between p-4">
                     <div>
                       <p className="text-sm">Cel dzienny osiągnięty</p>
-                      <p className="text-xs text-muted-foreground">Krótkie potwierdzenie po {s.goal} commitach.</p>
+                      <p className="text-xs text-muted-foreground">
+                        Krótkie potwierdzenie po {s.goal} commitach.
+                      </p>
                     </div>
                     <Switch checked={s.alertGoal} onCheckedChange={(v) => set("alertGoal", v)} />
                   </div>
                 </Card>
               </Section>
 
-              <Section title="Ostatnie 14 dni" hint="Dane, na których liczona jest delta tydzień/tydzień.">
+              <Section
+                title="Ostatnie 14 dni"
+                hint="Dane, na których liczona jest delta tydzień/tydzień."
+              >
                 <div className="rounded-2xl bg-widget-deep p-5 ring-1 ring-widget-line">
-                  <HeatmapStrip days={lastN(HISTORY, 14)} heat={pal.heat} size={20} gap={5} radius={4} />
+                  <HeatmapStrip
+                    days={lastN(HISTORY, 14)}
+                    heat={pal.heat}
+                    size={20}
+                    gap={5}
+                    radius={4}
+                  />
                   <div className="mt-4 flex gap-6 text-xs text-muted-foreground">
                     <span>
                       Ten tydzień: <span className="text-foreground">{wow.thisWeek}</span>
@@ -347,7 +375,8 @@ function Index() {
               <Card className="space-y-4 p-6">
                 <Button className="w-full">Zaloguj przez GitHub (OAuth)</Button>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                  <span className="h-px flex-1 bg-border" /> albo <span className="h-px flex-1 bg-border" />
+                  <span className="h-px flex-1 bg-border" /> albo{" "}
+                  <span className="h-px flex-1 bg-border" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="pat" className="text-xs text-muted-foreground">
@@ -363,12 +392,14 @@ function Index() {
 
             <Section title="Źródła aktywności">
               <Card className="divide-y divide-border p-0 text-sm">
-                {["Commity publiczne", "Commity prywatne", "Pull requesty", "Review'y"].map((x, i) => (
-                  <div key={x} className="flex items-center justify-between p-4">
-                    <span>{x}</span>
-                    <Switch defaultChecked={i < 2} />
-                  </div>
-                ))}
+                {["Commity publiczne", "Commity prywatne", "Pull requesty", "Review'y"].map(
+                  (x, i) => (
+                    <div key={x} className="flex items-center justify-between p-4">
+                      <span>{x}</span>
+                      <Switch defaultChecked={i < 2} />
+                    </div>
+                  ),
+                )}
               </Card>
             </Section>
           </TabsContent>
@@ -378,15 +409,7 @@ function Index() {
   );
 }
 
-function Stat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: "up" | "down";
-}) {
+function Stat({ label, value, accent }: { label: string; value: string; accent?: "up" | "down" }) {
   return (
     <div>
       <p
