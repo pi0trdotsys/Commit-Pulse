@@ -34,7 +34,11 @@ export const DEFAULT_SETTINGS: WidgetSettings = {
 };
 
 export const MODES: { id: WidgetMode; name: string; desc: string }[] = [
-  { id: "heatmap", name: "Heatmapa + liczba", desc: "14 dni, licznik dnia, streak — rekomendowany" },
+  {
+    id: "heatmap",
+    name: "Heatmapa + liczba",
+    desc: "14 dni, licznik dnia, streak — rekomendowany",
+  },
   { id: "sparkline", name: "Sparkline", desc: "Krzywa 14 dni + licznik dnia" },
   { id: "counter", name: "Licznik", desc: "Duża liczba i delta tydzień/tydzień" },
   { id: "goal", name: "Pierścień celu", desc: "Postęp do celu dziennego" },
