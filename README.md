@@ -4,6 +4,14 @@
 
 <br/>
 
+# Commit Pulse
+
+**2×1 Android widget with a GitHub activity heatmap · Widżet 2×1 na Androida z heatmapą aktywności GitHub**
+
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
+
+[![CI](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/pi0trdotsys/Commit-Pulse)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white)](android)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Glance-4285F4?logo=jetpackcompose&logoColor=white)](android)
 [![TanStack Start](https://img.shields.io/badge/TanStack%20Start-React-EB4432?logo=react&logoColor=white)](src)
@@ -11,58 +19,42 @@
 
 </div>
 
-## O projekcie
+## About
 
-**Commit Pulse** to widget 2×1 na ekran główny Androida, który pokazuje Twoją
-codzienną aktywność programistyczną na GitHubie — dokładnie tak, jak
-kontribution graph na GitHubie, ale zawsze na wyciągnięcie kciuka, bez
-odpalania przeglądarki.
+**Commit Pulse** is a 2×1 Android home-screen widget that shows your daily coding activity on GitHub — exactly like GitHub's contribution graph, but always within thumb's reach, without opening a browser.
 
-Repozytorium zawiera dwie realizacje tego samego pomysłu:
+The repository contains two implementations of the same idea:
 
-- **web makieta** (`src/`) — interaktywny prototyp w TanStack Start + React,
-  służący do projektowania wyglądu widgetu i aplikacji konfiguracyjnej na
-  fikcyjnych danych,
-- **natywna aplikacja Android** (`android/`) — pełnoprawny port w Kotlinie:
-  prawdziwy widget (Jetpack Glance) zasilany realnymi danymi z GitHub GraphQL
-  API, plus aplikacja konfiguracyjna w Jetpack Compose.
+- **web mockup** (`src/`) — an interactive prototype in TanStack Start + React, used to design the look of the widget and the settings app on fictional data,
+- **native Android app** (`android/`) — a full port in Kotlin: a real widget (Jetpack Glance) fed with real data from the GitHub GraphQL API, plus a settings app in Jetpack Compose.
 
-Design zbudowany wokół jednego pytania: *jak zmieścić rytm swojej pracy w
-2×1 kafelku, nie tracąc przy tym czytelności?* Stąd pięć trybów wizualizacji,
-paleta kolorów oparta o oklch i typografia z naciskiem na duże, wyraziste
-liczby.
+The design is built around one question: *how do you fit the rhythm of your work into a 2×1 tile without losing legibility?* Hence five visualisation modes, a colour palette based on oklch and typography that favours large, expressive numbers.
 
-## Zrzuty ekranu
+## Screenshots
 
-#### Widget — 5 trybów wizualizacji
+#### Widget — 5 visualisation modes
 
-<img src="docs/assets/widget-modes.svg" alt="Tryby widgetu: heatmapa, sparkline, licznik, pierścień celu, heatmapa 30 dni" width="100%" />
+<img src="docs/assets/widget-modes.svg" alt="Widget modes: heatmap, sparkline, counter, goal ring, 30-day heatmap" width="100%" />
 
-#### Aplikacja konfiguracyjna
+#### Settings app
 
-<img src="docs/assets/app-screens.svg" alt="Cztery ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto" width="100%" />
+<img src="docs/assets/app-screens.svg" alt="Four app screens: preview, personalisation, notifications, account" width="100%" />
 
-> Zrzuty ekranu są wektorowymi (SVG) rekonstrukcjami rzeczywistego UI —
-> zbudowanymi z tych samych tokenów kolorów co produkcyjny kod, żeby README
-> renderowało się ostro na każdym ekranie i w każdym motywie.
+> The screenshots are vector (SVG) reconstructions of the real UI — built from the same colour tokens as the production code, so the README renders sharply on every screen and in every theme.
 
-## Architektura
-
-<img src="docs/assets/architecture.svg" alt="Przepływ danych: GitHub GraphQL → repozytoria Kotlin → widget Glance i aplikacja Compose" width="100%" />
-
-## Funkcje
+## Features
 
 | | |
 |---|---|
-| 🔥 **Heatmapa + streak** | 14 dni aktywności, licznik dnia, seria z rogu w stylu GitHuba |
-| 📈 **Sparkline** | Krzywa trendu ostatnich dni zamiast siatki kwadratów |
-| 🔢 **Licznik** | Duża liczba + delta tydzień do tygodnia |
-| 🎯 **Pierścień celu** | Wizualny postęp do dziennego celu commitów |
-| 🗓️ **Heatmapa 30 dni** | Kompaktowy widok całego miesiąca rytmu pracy |
-| 🎨 **3 palety kolorów** | GitHub green / Mono / Custom amber |
-| 🔐 **Prawdziwe dane** | GitHub GraphQL (`contributionsCollection`), token szyfrowany w Android Keystore |
-| 🔔 **Powiadomienia** | Cotygodniowe podsumowanie, alert zagrożonej serii, alert osiągniętego celu |
-| ⏱️ **Auto-odświeżanie** | WorkManager w tle — co 15 min / 1 godz. / 6 godz. |
+| 🔥 **Heatmap + streak** | 14 days of activity, a day counter, a GitHub-style streak corner |
+| 📈 **Sparkline** | A trend curve of the last few days instead of a grid of squares |
+| 🔢 **Counter** | A big number + week-over-week delta |
+| 🎯 **Goal ring** | Visual progress towards the daily commit goal |
+| 🗓️ **30-day heatmap** | A compact view of the whole month's rhythm |
+| 🎨 **3 colour palettes** | GitHub green / Mono / Custom amber |
+| 🔐 **Real data** | GitHub GraphQL (`contributionsCollection`), token encrypted in the Android Keystore |
+| 🔔 **Notifications** | Weekly summary, streak-at-risk alert, goal-reached alert |
+| ⏱️ **Auto-refresh** | WorkManager in the background — every 15 min / 1 h / 6 h |
 
 ## Tech stack
 
@@ -71,59 +63,66 @@ Kotlin · Jetpack Compose (Material 3) · Jetpack Glance (App Widgets) ·
 DataStore · WorkManager · Retrofit + kotlinx.serialization · GitHub GraphQL API ·
 androidx.security-crypto
 
-**Web makieta (`src/`)**
+**Web mockup (`src/`)**
 TanStack Start · React · TypeScript · Tailwind CSS · shadcn/ui
 
-## Uruchomienie
+## Getting started
 
-### Web makieta
+Download the APK from [Releases](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest), or run it from source.
+
+### Web mockup
 
 ```sh
 npm install
 npm run dev
 ```
 
-### Aplikacja Android
+### Android app
 
 ```sh
 cd android
 ./gradlew assembleDebug
 ```
 
-APK trafia do `android/app/build/outputs/apk/debug/app-debug.apk`. Do
-zalogowania w zakładce **Konto** potrzebny jest GitHub Personal Access Token
-(classic) ze scope `read:user` — token jest szyfrowany lokalnie i nigdy nie
-opuszcza urządzenia poza wywołaniami do `api.github.com`.
+The APK ends up in `android/app/build/outputs/apk/debug/app-debug.apk`. To sign in on the **Account** tab you need a GitHub Personal Access Token (classic) with the `read:user` scope — the token is encrypted locally and never leaves the device except in calls to `api.github.com`.
 
-## Struktura repozytorium
+## Project status
+
+Active.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Architecture
+
+<img src="docs/assets/architecture.svg" alt="Data flow: GitHub GraphQL → Kotlin repositories → Glance widget and Compose app" width="100%" />
+
+## Repository structure
 
 ```text
 .
-├── src/                  # web makieta (TanStack Start + React)
+├── src/                  # web mockup (TanStack Start + React)
 │   ├── components/widget/ # WidgetPreview, PhoneFrame, NotificationMock
-│   └── lib/               # generator danych, tokeny ustawień
-├── android/              # natywna aplikacja Kotlin
+│   └── lib/               # data generator, settings tokens
+├── android/              # native Kotlin app
 │   └── app/src/main/kotlin/com/commitpulse/app/
-│       ├── widget/        # Glance AppWidget (5 trybów)
-│       ├── github/        # klient GraphQL + bezpieczne przechowywanie tokenu
-│       ├── settings/      # DataStore z ustawieniami widgetu
-│       ├── work/          # WorkManager: odświeżanie i powiadomienia
-│       └── ui/            # ekrany Compose (podgląd, personalizacja, powiadomienia, konto)
-└── docs/assets/          # ilustracje SVG użyte w tym README
+│       ├── widget/        # Glance AppWidget (5 modes)
+│       ├── github/        # GraphQL client + secure token storage
+│       ├── settings/      # DataStore with widget settings
+│       ├── work/          # WorkManager: refresh and notifications
+│       └── ui/            # Compose screens (preview, personalisation, notifications, account)
+└── docs/assets/          # SVG illustrations used in this README
 ```
 
-## Znane ograniczenia
+## Known limitations
 
-- GitHub GraphQL zwraca łączną liczbę kontrybucji (commity + PR-y + review'y +
-  issues) w rozbiciu dziennym — bez podziału per typ, stąd przełączniki
-  „Pull requesty” / „Review'y” w zakładce Konto są na razie tylko wizualne.
-- Logowanie działa przez Personal Access Token; przycisk OAuth z makiety nie
-  jest podłączony (wymagałby własnego backendu do wymiany client secret).
-- Ustawienia widgetu są globalne dla całej aplikacji — nie ma osobnej
-  konfiguracji per instancja widgetu, zgodnie z pierwotną makietą.
+- GitHub GraphQL returns the total number of contributions (commits + PRs + reviews + issues) broken down by day — with no split per type, so the "Pull requests" / "Reviews" switches on the Account tab are visual only for now.
+- Sign-in works through a Personal Access Token; the OAuth button from the mockup is not wired up (it would need a backend of its own to exchange the client secret).
+- Widget settings are global for the whole app — there is no separate configuration per widget instance, as in the original mockup.
 
 ---
 
 <div align="center">
-<sub>Zbudowane z myślą o tych, którzy wolą zerknąć na ekran główny niż otwierać kolejną kartę przeglądarki.</sub>
+<sub>Built for those who would rather glance at the home screen than open yet another browser tab.</sub>
 </div>
