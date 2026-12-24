@@ -70,7 +70,7 @@ fun NotificationsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(tr("Włącz cotygodniowe podsumowanie", "Send a weekly summary"), fontSize = 14.sp)
+                    Text(tr("Włącz cotygodniowe podsumowanie", "Send a weekly summary"), Modifier.weight(1f).padding(end = 12.dp), fontSize = 14.sp)
                     Switch(checked = settings.weeklyDigest, onCheckedChange = { v -> onUpdate { it.copy(weeklyDigest = v) } })
                 }
             }
@@ -98,7 +98,7 @@ fun NotificationsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
                             Text(tr("Seria zagrożona", "Streak at risk"), fontSize = 14.sp)
                             Text(tr("Ping o 20:00, jeśli masz serię, a dziś jeszcze brak kontrybucji.", "A ping at 20:00 if you have a streak and no contributions yet today."), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
@@ -109,7 +109,7 @@ fun NotificationsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
                             Text(tr("Cel dzienny osiągnięty", "Daily goal reached"), fontSize = 14.sp)
                             Text(tr("Krótkie potwierdzenie po ${settings.goal} commitach.", "A short note after ${settings.goal} ${commitsWord(settings.goal)}."), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
@@ -120,7 +120,7 @@ fun NotificationsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
                             Text(tr("Motywujące kamienie milowe", "Milestones"), fontSize = 14.sp)
                             Text(tr("Nowe rekordy serii (7, 14, 30 dni…) i rekordy dnia.", "Streaks of 7, 14, 30 days… and daily records."), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }

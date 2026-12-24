@@ -21,8 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +39,7 @@ import com.commitpulse.app.data.days
 import com.commitpulse.app.data.summarize
 import java.time.LocalDate
 import com.commitpulse.app.data.tr
+import com.commitpulse.app.ui.components.NameTabs
 import com.commitpulse.app.ui.screens.AccountScreen
 import com.commitpulse.app.ui.screens.NotificationsScreen
 import com.commitpulse.app.ui.screens.PersonalizationScreen
@@ -111,11 +110,7 @@ private fun CommitPulseRoot(viewModel: MainViewModel) {
             }
         }
 
-        TabRow(selectedTabIndex = tab) {
-            tabs.forEachIndexed { i, label ->
-                Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label) })
-            }
-        }
+        NameTabs(tabs, selected = tab, onSelect = { tab = it })
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             when (tab) {
