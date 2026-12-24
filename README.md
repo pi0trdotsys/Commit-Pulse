@@ -55,6 +55,7 @@ The design is built around one question: *how do you fit the rhythm of your work
 | 📐 **Two widgets** | A 2×1 widget and a vertical 1×2 one, both resizable |
 | 🔐 **Real data** | GitHub GraphQL (`contributionsCollection`), token encrypted in the Android Keystore |
 | 🔔 **Notifications** | Weekly summary, streak-at-risk alert, goal-reached alert |
+| ⬇️ **In-app updates** | Lists every change since the installed version, then downloads, verifies and installs the new one ([`CHANGELOG.md`](CHANGELOG.md)) |
 | ⏱️ **Auto-refresh** | WorkManager in the background - every 15 min / 1 h / 6 h |
 
 ## Tech stack

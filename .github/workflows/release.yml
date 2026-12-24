@@ -1,0 +1,19 @@
+# Publikuje nową wersję: podnieś versionName i versionCode, dopisz sekcję „## <wersja>” w CHANGELOG.md, scal i uruchom ten workflow.
+# Ta sama lista zmian trafia do opisu wydania i do okna aktualizacji w aplikacji.
+name: Release
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: pi0trdotsys/ci-workflows/.github/workflows/android-release.yml@672fe916d908133eb022b347010be9358ddd36f6 # main, 2026-12-24
+    with:
+      name: commit-pulse
+    secrets:
+      keystore: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      key-alias: ${{ secrets.ANDROID_KEY_ALIAS }}
+      key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
