@@ -9,6 +9,7 @@ import com.commitpulse.app.data.RgbColor
 import com.commitpulse.app.data.WidgetSettings
 import com.commitpulse.app.data.heatScale
 import com.commitpulse.app.data.hexToRgb
+import com.commitpulse.app.data.tr
 
 /**
  * Wartości sRGB przeliczone z tokenów oklch z src/styles.css i src/lib/widget-settings.ts
@@ -67,7 +68,7 @@ private fun RgbColor.toComposeColor(): Color = Color(r, g, b)
 fun customPaletteFrom(hex: String): PaletteColors {
     val accent = hexToRgb(hex) ?: hexToRgb(DEFAULT_CUSTOM_COLOR_HEX)!!
     return PaletteColors(
-        displayName = "Własny",
+        displayName = tr("Własny", "Custom"),
         heat = heatScale(accent).map { it.toComposeColor() },
         accent = accent.toComposeColor(),
     )

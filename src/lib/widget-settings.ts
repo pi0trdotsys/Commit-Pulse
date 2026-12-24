@@ -1,3 +1,5 @@
+import type { TextKey } from "./i18n";
+
 export type WidgetMode = "heatmap" | "sparkline" | "counter" | "goal" | "heatmap30";
 export type Palette = "github" | "mono" | "custom";
 export type Surface = "transparent" | "card" | "dark";
@@ -33,16 +35,12 @@ export const DEFAULT_SETTINGS: WidgetSettings = {
   alertGoal: false,
 };
 
-export const MODES: { id: WidgetMode; name: string; desc: string }[] = [
-  {
-    id: "heatmap",
-    name: "Heatmapa + liczba",
-    desc: "14 dni, licznik dnia, streak — rekomendowany",
-  },
-  { id: "sparkline", name: "Sparkline", desc: "Krzywa 14 dni + licznik dnia" },
-  { id: "counter", name: "Licznik", desc: "Duża liczba i delta tydzień/tydzień" },
-  { id: "goal", name: "Pierścień celu", desc: "Postęp do celu dziennego" },
-  { id: "heatmap30", name: "Heatmapa 30 dni", desc: "Kompaktowa, sam rytm pracy" },
+export const MODES: { id: WidgetMode; name: TextKey; desc: TextKey }[] = [
+  { id: "heatmap", name: "modeHeatmap", desc: "modeHeatmapDetails" },
+  { id: "sparkline", name: "modeSparkline", desc: "modeSparklineDetails" },
+  { id: "counter", name: "modeCounter", desc: "modeCounterDetails" },
+  { id: "goal", name: "modeGoal", desc: "modeGoalDetails" },
+  { id: "heatmap30", name: "modeHeatmap30", desc: "modeHeatmap30Details" },
 ];
 
 export const PALETTES: Record<Palette, { name: string; heat: string[]; accent: string }> = {

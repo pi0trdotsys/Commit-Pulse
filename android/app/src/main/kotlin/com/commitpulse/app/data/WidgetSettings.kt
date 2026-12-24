@@ -39,12 +39,13 @@ data class WidgetSettings(
     val alertMilestones: Boolean = true,
 )
 
-data class ModeInfo(val id: WidgetMode, val nameRes: String, val descRes: String)
+data class ModeInfo(val id: WidgetMode, val name: String, val desc: String)
 
-val MODES = listOf(
-    ModeInfo(WidgetMode.HEATMAP, "Heatmapa + liczba", "Siatka tygodni, licznik dnia, seria — rekomendowany"),
-    ModeInfo(WidgetMode.SPARKLINE, "Sparkline", "Krzywa z wybranego zakresu dni + licznik dnia"),
-    ModeInfo(WidgetMode.COUNTER, "Licznik", "Duża liczba i zmiana vs poprzednie 7 dni"),
-    ModeInfo(WidgetMode.GOAL, "Pierścień celu", "Postęp do celu dziennego"),
-    ModeInfo(WidgetMode.HEATMAP_30, "Heatmapa 30 dni", "Kompaktowa, sam rytm pracy"),
+/** Czytane przy każdym pokazaniu, żeby nazwy szły za wybranym językiem. */
+val MODES: List<ModeInfo> get() = listOf(
+    ModeInfo(WidgetMode.HEATMAP, tr("Heatmapa + liczba", "Heatmap + number"), tr("Siatka tygodni, licznik dnia, seria — rekomendowany", "Grid of weeks, today’s count, streak — recommended")),
+    ModeInfo(WidgetMode.SPARKLINE, "Sparkline", tr("Krzywa z wybranego zakresu dni + licznik dnia", "Line for the chosen number of days + today’s count")),
+    ModeInfo(WidgetMode.COUNTER, tr("Licznik", "Counter"), tr("Duża liczba i zmiana vs poprzednie 7 dni", "Big number and the change vs the previous 7 days")),
+    ModeInfo(WidgetMode.GOAL, tr("Pierścień celu", "Goal ring"), tr("Postęp do celu dziennego", "Progress towards the daily goal")),
+    ModeInfo(WidgetMode.HEATMAP_30, tr("Heatmapa 30 dni", "30-day heatmap"), tr("Kompaktowa, sam rytm pracy", "Compact, just the rhythm of your work")),
 )

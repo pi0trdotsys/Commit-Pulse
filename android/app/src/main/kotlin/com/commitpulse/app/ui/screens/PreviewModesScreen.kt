@@ -23,6 +23,7 @@ import com.commitpulse.app.data.DayCommit
 import com.commitpulse.app.data.MODES
 import com.commitpulse.app.data.WidgetMode
 import com.commitpulse.app.data.WidgetSettings
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.ui.components.Section
 import com.commitpulse.app.ui.components.StatsExplanation
 import com.commitpulse.app.ui.components.WidgetShowcase
@@ -42,7 +43,13 @@ fun PreviewModesScreen(
     ) {
         WidgetShowcase(settings, history)
 
-        Section(title = "Tryb wizualizacji", hint = "Wybierz, żeby zobaczyć podmianę na widgecie powyżej i na ekranie głównym.") {
+        Section(
+            title = tr("Tryb wizualizacji", "Mode"),
+            hint = tr(
+                "Wybierz, żeby zobaczyć podmianę na widgecie powyżej i na ekranie głównym.",
+                "Pick one to see it in the widget above and on the home screen.",
+            ),
+        ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 MODES.forEach { m ->
                     val isActive = settings.mode == m.id
@@ -62,15 +69,18 @@ fun PreviewModesScreen(
                     ) {
                         WidgetThumbnail(settings.copy(mode = m.id), history)
                         Column(modifier = Modifier.padding(start = 14.dp)) {
-                            Text(m.nameRes, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text(m.descRes, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                            Text(m.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(m.desc, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
                     }
                 }
             }
         }
 
-        Section(title = "Skąd te liczby?", hint = "Wszystkie wskaźniki z widgetu, rozpisane na konkretne dni.") {
+        Section(
+            title = tr("Skąd te liczby?", "Where do these numbers come from?"),
+            hint = tr("Wszystkie wskaźniki z widgetu, rozpisane na konkretne dni.", "Everything the widget counts, with the exact days."),
+        ) {
             StatsExplanation(summary, lastSyncEpochMs)
         }
     }

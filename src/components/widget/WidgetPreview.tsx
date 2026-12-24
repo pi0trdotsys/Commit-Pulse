@@ -1,4 +1,5 @@
 import { Flame } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 import {
   HISTORY,
@@ -13,6 +14,7 @@ import {
 import { PALETTES, type WidgetSettings } from "@/lib/widget-settings";
 
 function Delta({ accent, compact }: { accent: string; compact?: boolean }) {
+  const { tr } = useLanguage();
   const wow = weekOverWeek();
   const color =
     wow.direction === "up"
@@ -23,12 +25,12 @@ function Delta({ accent, compact }: { accent: string; compact?: boolean }) {
   const arrow = wow.direction === "up" ? "▲" : wow.direction === "down" ? "▼" : "▬";
   return (
     <span
-      className="inline-flex items-baseline gap-1 text-[11px] leading-none tracking-tight"
+      className="inline-flex items-baseline gap-1 whitespace-nowrap text-[11px] leading-none tracking-tight"
       style={{ color }}
     >
       <span className="text-[9px]">{arrow}</span>
       <span className="font-semibold">{wow.label}</span>
-      {!compact && <span className="text-widget-muted text-[10px]">vs ub. tydz.</span>}
+      {!compact && <span className="text-widget-muted text-[10px]">{tr("versusLastWeek")}</span>}
     </span>
   );
 }
@@ -46,13 +48,14 @@ export function HeatmapStrip({
   gap?: number;
   radius?: number;
 }) {
+  const { language } = useLanguage();
   const max = maxOf(days);
   return (
     <div className="flex items-end" style={{ gap }}>
       {days.map((d, i) => (
         <span
           key={i}
-          title={`${d.date.toLocaleDateString("pl-PL")}: ${d.count}`}
+          title={`${d.date.toLocaleDateString(language === "pl" ? "pl-PL" : "en-GB")}: ${d.count}`}
           style={{
             width: size,
             height: size,
@@ -136,7 +139,7 @@ const SURFACES: Record<WidgetSettings["surface"], string> = {
   dark: "bg-widget-deep ring-1 ring-widget-line",
 };
 
-/** Widget 2x1 ≈ 180x70 dp, renderowany w skali. */
+/** The 2x1 widget ≈ 180x70 dp, drawn to scale. */
 export function WidgetPreview({
   settings,
   scale = 1.6,
@@ -146,6 +149,7 @@ export function WidgetPreview({
   scale?: number;
   className?: string;
 }) {
+  const { tr } = useLanguage();
   const pal = PALETTES[settings.palette];
   const today = todayCount();
   const st = streak();
@@ -171,7 +175,7 @@ export function WidgetPreview({
                   {today}
                 </span>
                 <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">
-                  dziś
+                  {tr("today")}
                 </span>
               </div>
               <span
@@ -197,7 +201,7 @@ export function WidgetPreview({
                   {today}
                 </span>
                 <span className="text-widget-muted text-[9px] uppercase tracking-[0.14em]">
-                  dziś
+                  {tr("today")}
                 </span>
               </div>
               <Delta accent={pal.accent} compact />
@@ -213,9 +217,9 @@ export function WidgetPreview({
                 {today}
               </span>
               <span className="text-widget-muted text-[9px] uppercase leading-tight tracking-[0.14em]">
-                commitów
+                {tr("commits", today)}
                 <br />
-                dzisiaj
+                {tr("commitsToday")}
               </span>
             </div>
             <Delta accent={pal.accent} />
@@ -231,10 +235,10 @@ export function WidgetPreview({
               </span>
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-semibold">cel {settings.goal}/dzień</span>
+              <span className="text-[10px] font-semibold">{tr("goalPerDay", settings.goal)}</span>
               <Delta accent={pal.accent} />
               <span className="text-widget-muted flex items-center gap-1 text-[9px]">
-                <Flame className="size-2.5" strokeWidth={2.4} /> seria {st} dni
+                <Flame className="size-2.5" strokeWidth={2.4} /> {tr("streakDays", st)}
               </span>
             </div>
           </div>
@@ -244,7 +248,7 @@ export function WidgetPreview({
           <div className="flex h-full flex-col justify-center gap-2">
             <div className="flex items-center justify-between">
               <span className="text-widget-muted text-[9px] uppercase tracking-[0.16em]">
-                30 dni
+                {tr("days", 30)}
               </span>
               <Delta accent={pal.accent} compact />
             </div>

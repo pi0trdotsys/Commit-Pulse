@@ -65,7 +65,7 @@ class GitHubRepository(context: Context) {
         withContext(Dispatchers.IO) {
             val effectiveToken = token ?: tokenStore.getToken()
             if (effectiveToken.isNullOrBlank()) {
-                return@withContext GitHubResult.Failure("Brak zapisanego tokenu GitHub.")
+                return@withContext GitHubResult.Failure(GitHubErrors.noToken)
             }
             try {
                 val api = buildApi(effectiveToken)
@@ -86,13 +86,13 @@ class GitHubRepository(context: Context) {
                     return@withContext GitHubResult.Failure(errors.joinToString("; ") { it.message })
                 }
                 val viewer = response.data?.viewer
-                    ?: return@withContext GitHubResult.Failure("Nie udało się odczytać odpowiedzi GitHub API.")
+                    ?: return@withContext GitHubResult.Failure(GitHubErrors.unreadable)
 
                 val history = viewer.contributionsCollection.contributionCalendar.toDayCommits()
 
                 GitHubResult.Success(GitHubAccount(viewer.login, viewer.avatarUrl) to history)
             } catch (e: Exception) {
-                GitHubResult.Failure(e.message ?: "Nieznany błąd sieci.")
+                GitHubResult.Failure(e.message ?: GitHubErrors.unknown)
             }
         }
 }

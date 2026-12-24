@@ -37,9 +37,12 @@ import com.commitpulse.app.data.Surface as SurfaceOption
 import com.commitpulse.app.data.TapAction
 import com.commitpulse.app.data.TrendFormat
 import com.commitpulse.app.data.WidgetSettings
+import com.commitpulse.app.data.commitsWord
+import com.commitpulse.app.data.days
 import com.commitpulse.app.data.hexToRgb
 import com.commitpulse.app.data.isValidHexColor
 import com.commitpulse.app.data.normalizeHexColor
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.ui.components.Chip
 import com.commitpulse.app.ui.components.ChipRow
 import com.commitpulse.app.ui.components.Section
@@ -68,17 +71,17 @@ fun PersonalizationScreen(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 SwitchRow(
-                    title = "Styl minimalistyczny",
-                    subtitle = "Sama siatka, krzywa albo liczba — bez etykiet, trendu i serii.",
+                    title = tr("Styl minimalistyczny", "Minimal style"),
+                    subtitle = tr("Sama siatka, krzywa albo liczba — bez etykiet, trendu i serii.", "Just the grid, line or number — no labels, trend or streak."),
                     checked = settings.minimal,
                     onCheckedChange = { v -> onUpdate { it.copy(minimal = v) } },
                 )
                 SwitchRow(
                     title = "Material You",
                     subtitle = if (isMaterialYouSupported) {
-                        "Kolory widgetu i aplikacji dopasowane do tapety."
+                        tr("Kolory widgetu i aplikacji dopasowane do tapety.", "Widget and app colours matched to your wallpaper.")
                     } else {
-                        "Wymaga Androida 12 lub nowszego."
+                        tr("Wymaga Androida 12 lub nowszego.", "Needs Android 12 or newer.")
                     },
                     checked = settings.materialYou && isMaterialYouSupported,
                     onCheckedChange = { v -> onUpdate { it.copy(materialYou = v) } },
@@ -88,8 +91,15 @@ fun PersonalizationScreen(
         }
 
         Section(
-            title = "Paleta",
-            hint = if (settings.materialYou && isMaterialYouSupported) "Kolory z tapety (Material You). Wyłącz Material You, żeby wybrać własną paletę." else null,
+            title = tr("Paleta", "Palette"),
+            hint = if (settings.materialYou && isMaterialYouSupported) {
+                tr(
+                    "Kolory z tapety (Material You). Wyłącz Material You, żeby wybrać własną paletę.",
+                    "Colours from the wallpaper (Material You). Turn Material You off to pick your own palette.",
+                )
+            } else {
+                null
+            },
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!(settings.materialYou && isMaterialYouSupported)) {
@@ -113,55 +123,61 @@ fun PersonalizationScreen(
 
         if (!(settings.materialYou && isMaterialYouSupported)) {
             Section(
-                title = "Własny kolor (HEX)",
-                hint = "Wybierz paletę „Własny” powyżej, żeby użyć go w widgecie.",
+                title = tr("Własny kolor (HEX)", "Custom colour (HEX)"),
+                hint = tr("Wybierz paletę „Własny” powyżej, żeby użyć go w widgecie.", "Pick the “Custom” palette above to use it in the widget."),
             ) {
                 HexColorField(settings, onUpdate)
             }
         }
 
         Section(
-            title = "Tygodnie na heatmapie",
-            hint = "Mniej tygodni = większe kwadraty. „Auto” mieści tyle tygodni, ile pozwala rozmiar widgetu.",
+            title = tr("Tygodnie na heatmapie", "Weeks in the heatmap"),
+            hint = tr(
+                "Mniej tygodni = większe kwadraty. „Auto” mieści tyle tygodni, ile pozwala rozmiar widgetu.",
+                "Fewer weeks = bigger squares. “Auto” fits as many weeks as the size of the widget allows.",
+            ),
         ) {
             ChipRow {
                 GRID_WEEK_OPTIONS.forEach { weeks ->
                     Chip(
                         active = settings.gridWeeks == weeks,
                         onClick = { onUpdate { it.copy(gridWeeks = weeks) } },
-                        label = if (weeks == 0) "Auto" else "$weeks tyg.",
+                        label = if (weeks == 0) "Auto" else tr("$weeks tyg.", "$weeks weeks"),
                     )
                 }
             }
         }
 
         Section(
-            title = "Wskaźnik trendu",
-            hint = "Ostatnie 7 dni vs 7 dni wcześniej (${summary.last7} vs ${summary.previous7}). Szczegóły w zakładce Podgląd.",
+            title = tr("Wskaźnik trendu", "Trend"),
+            hint = tr(
+                "Ostatnie 7 dni vs 7 dni wcześniej (${summary.last7} vs ${summary.previous7}). Szczegóły w zakładce Podgląd.",
+                "The last 7 days vs the 7 days before (${summary.last7} vs ${summary.previous7}). Details are in the Preview tab.",
+            ),
         ) {
             ChipRow {
                 Chip(
                     settings.trendFormat == TrendFormat.DIFF,
                     { onUpdate { it.copy(trendFormat = TrendFormat.DIFF) } },
-                    "Różnica (${summary.trend.diffLabel})",
+                    tr("Różnica", "Difference") + " (${summary.trend.diffLabel})",
                 )
                 Chip(
                     settings.trendFormat == TrendFormat.PERCENT,
                     { onUpdate { it.copy(trendFormat = TrendFormat.PERCENT) } },
-                    "Procent (${summary.trend.percentLabel ?: "brak bazy"})",
+                    tr("Procent", "Percentage") + " (${summary.trend.percentLabel ?: tr("brak bazy", "no base")})",
                 )
             }
         }
 
-        Section(title = "Tło widgetu") {
+        Section(title = tr("Tło widgetu", "Widget background")) {
             ChipRow {
-                Chip(settings.surface == SurfaceOption.TRANSPARENT, { onUpdate { it.copy(surface = SurfaceOption.TRANSPARENT) } }, "Przezroczyste")
-                Chip(settings.surface == SurfaceOption.CARD, { onUpdate { it.copy(surface = SurfaceOption.CARD) } }, "Karta")
-                Chip(settings.surface == SurfaceOption.DARK, { onUpdate { it.copy(surface = SurfaceOption.DARK) } }, "Ciemna karta")
+                Chip(settings.surface == SurfaceOption.TRANSPARENT, { onUpdate { it.copy(surface = SurfaceOption.TRANSPARENT) } }, tr("Przezroczyste", "Transparent"))
+                Chip(settings.surface == SurfaceOption.CARD, { onUpdate { it.copy(surface = SurfaceOption.CARD) } }, tr("Karta", "Card"))
+                Chip(settings.surface == SurfaceOption.DARK, { onUpdate { it.copy(surface = SurfaceOption.DARK) } }, tr("Ciemna karta", "Dark card"))
             }
         }
 
-        Section(title = "Cel dzienny — ${settings.goal} commitów") {
+        Section(title = tr("Cel dzienny", "Daily goal") + " — ${settings.goal} ${commitsWord(settings.goal)}") {
             Slider(
                 value = settings.goal.toFloat(),
                 onValueChange = { onUpdate { s -> s.copy(goal = it.toInt().coerceIn(1, 20)) } },
@@ -170,27 +186,27 @@ fun PersonalizationScreen(
             )
         }
 
-        Section(title = "Zakres sparkline") {
+        Section(title = tr("Zakres sparkline", "Sparkline range")) {
             ChipRow {
                 Range.entries.forEach { r ->
-                    Chip(settings.range == r, { onUpdate { it.copy(range = r) } }, "${r.days} dni")
+                    Chip(settings.range == r, { onUpdate { it.copy(range = r) } }, days(r.days))
                 }
             }
         }
 
-        Section(title = "Odświeżanie") {
+        Section(title = tr("Odświeżanie", "Refresh")) {
             ChipRow {
                 Chip(settings.refresh == RefreshInterval.FIFTEEN_MIN, { onUpdate { it.copy(refresh = RefreshInterval.FIFTEEN_MIN) } }, "15 min")
-                Chip(settings.refresh == RefreshInterval.ONE_HOUR, { onUpdate { it.copy(refresh = RefreshInterval.ONE_HOUR) } }, "1 godz.")
-                Chip(settings.refresh == RefreshInterval.SIX_HOURS, { onUpdate { it.copy(refresh = RefreshInterval.SIX_HOURS) } }, "6 godz.")
+                Chip(settings.refresh == RefreshInterval.ONE_HOUR, { onUpdate { it.copy(refresh = RefreshInterval.ONE_HOUR) } }, tr("1 godz.", "1 hour"))
+                Chip(settings.refresh == RefreshInterval.SIX_HOURS, { onUpdate { it.copy(refresh = RefreshInterval.SIX_HOURS) } }, tr("6 godz.", "6 hours"))
             }
         }
 
-        Section(title = "Akcja tapnięcia") {
+        Section(title = tr("Akcja tapnięcia", "When you tap the widget")) {
             ChipRow {
-                Chip(settings.tapAction == TapAction.OPEN_APP, { onUpdate { it.copy(tapAction = TapAction.OPEN_APP) } }, "Otwórz aplikację")
-                Chip(settings.tapAction == TapAction.OPEN_PROFILE, { onUpdate { it.copy(tapAction = TapAction.OPEN_PROFILE) } }, "Profil GitHub")
-                Chip(settings.tapAction == TapAction.REFRESH, { onUpdate { it.copy(tapAction = TapAction.REFRESH) } }, "Odśwież")
+                Chip(settings.tapAction == TapAction.OPEN_APP, { onUpdate { it.copy(tapAction = TapAction.OPEN_APP) } }, tr("Otwórz aplikację", "Open the app"))
+                Chip(settings.tapAction == TapAction.OPEN_PROFILE, { onUpdate { it.copy(tapAction = TapAction.OPEN_PROFILE) } }, tr("Profil GitHub", "GitHub profile"))
+                Chip(settings.tapAction == TapAction.REFRESH, { onUpdate { it.copy(tapAction = TapAction.REFRESH) } }, tr("Odśwież", "Refresh"))
             }
         }
     }
@@ -221,12 +237,12 @@ private fun HexColorField(settings: WidgetSettings, onUpdate: ((WidgetSettings) 
                 },
                 singleLine = true,
                 isError = !valid,
-                placeholder = { Text("np. #37D880") },
+                placeholder = { Text(tr("np. #37D880", "e.g. #37D880")) },
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (!valid) {
-            Text("Nieprawidłowy format — użyj #RGB lub #RRGGBB.", fontSize = 11.sp, color = WidgetColors.trendDown)
+            Text(tr("Nieprawidłowy format — użyj #RGB lub #RRGGBB.", "Wrong format — use #RGB or #RRGGBB."), fontSize = 11.sp, color = WidgetColors.trendDown)
         }
     }
 }

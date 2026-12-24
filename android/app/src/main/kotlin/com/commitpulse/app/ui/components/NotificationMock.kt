@@ -20,9 +20,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.commitpulse.app.data.DayCommit
-import com.commitpulse.app.data.PL_WEEKDAYS
+import com.commitpulse.app.data.WEEKDAYS
 import com.commitpulse.app.data.TrendDirection
 import com.commitpulse.app.data.lastCompleteWeek
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.data.weeklyDigestText
 import com.commitpulse.app.ui.theme.PaletteColors
 import com.commitpulse.app.ui.theme.WidgetColors
@@ -57,7 +58,7 @@ fun NotificationMock(history: List<DayCommit>, pal: PaletteColors, modifier: Mod
             ) {
                 Icon(Icons.Filled.Commit, null, tint = WidgetColors.deep, modifier = Modifier.size(11.dp))
             }
-            Text("  Commit Pulse  ·  teraz", fontSize = 11.sp, color = WidgetColors.muted)
+            Text("  Commit Pulse  ·  " + tr("teraz", "now"), fontSize = 11.sp, color = WidgetColors.muted)
         }
 
         Text(
@@ -73,7 +74,7 @@ fun NotificationMock(history: List<DayCommit>, pal: PaletteColors, modifier: Mod
         Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
             weekDays.forEach { d ->
                 Text(
-                    PL_WEEKDAYS[d.dayOfWeek.value % 7],
+                    WEEKDAYS[d.dayOfWeek.value - 1],
                     fontSize = 8.sp,
                     color = WidgetColors.muted,
                     modifier = Modifier.size(width = 20.dp, height = 12.dp),

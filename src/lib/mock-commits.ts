@@ -1,4 +1,4 @@
-// Deterministyczny generator fikcyjnej historii commitów (bez backendu).
+// Deterministic generator of a made-up commit history (no backend).
 
 export type DayCommit = { date: Date; count: number };
 
@@ -12,7 +12,7 @@ function mulberry32(seed: number) {
   };
 }
 
-/** 90 dni historii, ostatni element = dzisiaj. */
+/** 90 days of history, the last item = today. */
 export function generateHistory(days = 90, seed = 20260367): DayCommit[] {
   const rand = mulberry32(seed);
   const today = new Date();
@@ -24,7 +24,7 @@ export function generateHistory(days = 90, seed = 20260367): DayCommit[] {
     date.setDate(today.getDate() - i);
     const weekday = date.getDay();
     const weekendPenalty = weekday === 0 || weekday === 6 ? 0.45 : 1;
-    // lekki trend wzrostowy pod koniec okresu
+    // a slight upward trend towards the end
     const trend = 0.7 + (0.6 * (days - i)) / days;
     const r = rand();
     let count = 0;
@@ -87,7 +87,7 @@ export function weekOverWeek(history: DayCommit[] = HISTORY): WeekDelta {
   };
 }
 
-/** Poziom intensywności 0..4 dla heatmapy. */
+/** Heatmap level 0..4. */
 export function level(count: number, max: number): 0 | 1 | 2 | 3 | 4 {
   if (count <= 0) return 0;
   const q = count / Math.max(max, 1);
@@ -100,5 +100,3 @@ export function level(count: number, max: number): 0 | 1 | 2 | 3 | 4 {
 export function maxOf(days: DayCommit[]): number {
   return days.reduce((a, d) => Math.max(a, d.count), 0);
 }
-
-export const PL_WEEKDAYS = ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "So"];

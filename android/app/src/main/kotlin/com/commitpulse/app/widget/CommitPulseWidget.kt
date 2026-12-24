@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -43,6 +44,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.commitpulse.app.commitPulseApp
+import com.commitpulse.app.data.AppLanguage
 import com.commitpulse.app.data.CommitSummary
 import com.commitpulse.app.data.DayCommit
 import com.commitpulse.app.data.HeaderLayout
@@ -56,11 +58,14 @@ import com.commitpulse.app.data.WidgetSettings
 import com.commitpulse.app.data.asDateMap
 import com.commitpulse.app.data.buildGridCells
 import com.commitpulse.app.data.chooseHeaderLayout
+import com.commitpulse.app.data.commitsWord
 import com.commitpulse.app.data.computeGridLayout
+import com.commitpulse.app.data.days
 import com.commitpulse.app.data.estimateTextWidthDp
 import com.commitpulse.app.data.lastN
 import com.commitpulse.app.data.lineHeightDp
 import com.commitpulse.app.data.summarize
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.ui.MainActivity
 import com.commitpulse.app.ui.theme.WidgetColors
 import com.commitpulse.app.ui.theme.WidgetTheme
@@ -97,7 +102,9 @@ class CommitPulseWidget : GlanceAppWidget() {
             // provideGlance — dlatego stan musi być obserwowany tutaj, a nie odczytany raz wyżej.
             val settings by repository.settingsFlow.collectAsState(initialSettings)
             val history by repository.historyFlow.collectAsState(initialHistory)
-            CommitPulseWidgetContent(settings, history, LocalDate.now(), widgetTheme(context, settings))
+            val polish by AppLanguage.polish.collectAsState()
+            // key: zmiana języka przerysowuje całą treść, bo napisy nie są parametrami.
+            key(polish) { CommitPulseWidgetContent(settings, history, LocalDate.now(), widgetTheme(context, settings)) }
         }
     }
 }
@@ -190,7 +197,9 @@ private fun SpaceBetweenRow(start: @Composable () -> Unit, end: @Composable () -
     }
 }
 
-private fun Metrics.todayCountWidth(today: Int, sp: Float) = textWidth("$today", sp) + 3f + textWidth("dziś", LABEL_SP)
+private val todayLabel: String get() = tr("dziś", "today")
+
+private fun Metrics.todayCountWidth(today: Int, sp: Float) = textWidth("$today", sp) + 3f + textWidth(todayLabel, LABEL_SP)
 
 @Composable
 private fun TodayCount(today: Int, sp: Float) {
@@ -198,7 +207,7 @@ private fun TodayCount(today: Int, sp: Float) {
     Row(verticalAlignment = Alignment.Vertical.Bottom) {
         OneLine("$today", sp, theme.fg, bold = true)
         Spacer(modifier = GlanceModifier.width(3.dp))
-        OneLine("dziś", LABEL_SP, theme.muted)
+        OneLine(todayLabel, LABEL_SP, theme.muted)
     }
 }
 
@@ -220,11 +229,11 @@ private fun StreakBadge(streak: Int) {
     }
 }
 
-private const val TREND_SUFFIX = "vs poprz. 7 dni"
+private val trendSuffix: String get() = tr("vs poprz. 7 dni", "vs prev. 7 days")
 
 private fun trendWidth(m: Metrics, trend: Trend, format: TrendFormat, withSuffix: Boolean): Float {
     val base = m.textWidth("▲", LABEL_SP) + 2f + m.textWidth(trend.label(format), DELTA_SP)
-    return if (withSuffix) base + 3f + m.textWidth(TREND_SUFFIX, LABEL_SP) else base
+    return if (withSuffix) base + 3f + m.textWidth(trendSuffix, LABEL_SP) else base
 }
 
 /** Zmiana ostatnich 7 dni względem 7 dni wcześniej (wyjaśnienie w aplikacji, zakładka Podgląd). */
@@ -247,7 +256,7 @@ private fun TrendRow(trend: Trend, format: TrendFormat, withSuffix: Boolean = fa
         OneLine(trend.label(format), DELTA_SP, color, bold = true)
         if (withSuffix) {
             Spacer(modifier = GlanceModifier.width(3.dp))
-            OneLine(TREND_SUFFIX, LABEL_SP, theme.muted)
+            OneLine(trendSuffix, LABEL_SP, theme.muted)
         }
     }
 }
@@ -363,7 +372,7 @@ private fun HeatmapMode(history: List<DayCommit>, s: CommitSummary, settings: Wi
 @Composable
 private fun Heatmap30Mode(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings, m: Metrics) {
     val theme = LocalWidgetTheme.current
-    val title = "30 DNI"
+    val title = tr("30 DNI", "30 DAYS")
     val format = settings.trendFormat
     val oneRow = m.textWidth(title, LABEL_SP) + 8f + trendWidth(m, s.trend, format, withSuffix = false) <= m.width
     val headerHeight = if (oneRow) m.lineHeight(DELTA_SP) else m.lineHeight(LABEL_SP) + ROW_GAP_DP + m.lineHeight(DELTA_SP)
@@ -445,7 +454,9 @@ private fun CounterMode(s: CommitSummary, settings: WidgetSettings, m: Metrics) 
     }
 
     val withSuffix = trendWidth(m, s.trend, format, withSuffix = true) <= m.width
-    val labelWidth = m.textWidth("commitów", LABEL_SP)
+    val commits = commitsWord(s.todayCount)
+    val today = tr("dzisiaj", "today")
+    val labelWidth = m.textWidth(commits, LABEL_SP)
     val labels = 2 * m.lineHeight(LABEL_SP)
     val footer = m.lineHeight(DELTA_SP) + SECTION_GAP_DP
 
@@ -465,14 +476,14 @@ private fun CounterMode(s: CommitSummary, settings: WidgetSettings, m: Metrics) 
                 OneLine(number, numberSp, theme.fg, bold = true)
                 Spacer(modifier = GlanceModifier.width(6.dp))
                 Column {
-                    OneLine("commitów", LABEL_SP, theme.muted)
-                    OneLine("dzisiaj", LABEL_SP, theme.muted)
+                    OneLine(commits, LABEL_SP, theme.muted)
+                    OneLine(today, LABEL_SP, theme.muted)
                 }
             }
         } else {
             OneLine(number, numberSp, theme.fg, bold = true)
-            OneLine("commitów", LABEL_SP, theme.muted)
-            OneLine("dzisiaj", LABEL_SP, theme.muted)
+            OneLine(commits, LABEL_SP, theme.muted)
+            OneLine(today, LABEL_SP, theme.muted)
         }
         Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
         TrendRow(s.trend, format, withSuffix = withSuffix)
@@ -485,8 +496,8 @@ private fun GoalMode(s: CommitSummary, settings: WidgetSettings, m: Metrics) {
     val goal = settings.goal
     val format = settings.trendFormat
 
-    val goalText = "cel $goal/dzień".takeIf { m.textWidth(it, 10f) <= m.width } ?: "cel $goal"
-    val streakText = "🔥 seria ${s.streak} dni".takeIf { m.textWidth(it, LABEL_SP) <= m.width } ?: "🔥 ${s.streak} dni"
+    val goalText = tr("cel $goal/dzień", "goal $goal/day").takeIf { m.textWidth(it, 10f) <= m.width } ?: tr("cel $goal", "goal $goal")
+    val streakText = "🔥 ${tr("seria ${days(s.streak)}", "${s.streak}-day streak")}".takeIf { m.textWidth(it, LABEL_SP) <= m.width } ?: "🔥 ${days(s.streak)}"
     val infoWidth = maxOf(m.textWidth(goalText, 10f), trendWidth(m, s.trend, format, withSuffix = false), m.textWidth(streakText, LABEL_SP))
     val infoHeight = m.lineHeight(10f) + ROW_GAP_DP + m.lineHeight(DELTA_SP) + ROW_GAP_DP + m.lineHeight(LABEL_SP)
 
