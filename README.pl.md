@@ -67,6 +67,7 @@ liczby.
 | 📐 **Dwa widgety** | Widget 2×1 i pionowy 1×2, oba ze zmienianym rozmiarem |
 | 🔐 **Prawdziwe dane** | GitHub GraphQL (`contributionsCollection`), token szyfrowany w Android Keystore |
 | 🔔 **Powiadomienia** | Cotygodniowe podsumowanie, alert zagrożonej serii, alert osiągniętego celu |
+| ⬇️ **Aktualizacje w aplikacji** | Wypisuje wszystkie zmiany od zainstalowanej wersji, potem pobiera nową, sprawdza ją i instaluje ([`CHANGELOG.md`](CHANGELOG.md)) |
 | ⏱️ **Auto-odświeżanie** | WorkManager w tle - co 15 min / 1 godz. / 6 godz. |
 
 ## Technologie

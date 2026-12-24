@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.commitpulse.app.github.GitHubAccount
 import com.commitpulse.app.ui.components.Section
+import com.commitpulse.app.update.UpdateCard
+import com.commitpulse.app.update.UpdateTexts
 
 @Composable
 fun AccountScreen(
@@ -113,5 +115,7 @@ fun AccountScreen(
                 }
             }
         }
+
+        Card { UpdateCard(Modifier.padding(20.dp), remember { UpdateTexts(true) }) }
     }
 }

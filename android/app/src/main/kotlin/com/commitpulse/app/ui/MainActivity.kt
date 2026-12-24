@@ -39,6 +39,9 @@ import com.commitpulse.app.ui.screens.NotificationsScreen
 import com.commitpulse.app.ui.screens.PersonalizationScreen
 import com.commitpulse.app.ui.screens.PreviewModesScreen
 import com.commitpulse.app.ui.theme.CommitPulseTheme
+import com.commitpulse.app.update.AppUpdater
+import com.commitpulse.app.update.UpdateHost
+import com.commitpulse.app.update.UpdateTexts
 
 class MainActivity : ComponentActivity() {
 
@@ -46,11 +49,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppUpdater.start(application)
         setContent {
             val settings by viewModel.settings.collectAsState()
             CommitPulseTheme(materialYou = settings.materialYou) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     CommitPulseRoot(viewModel)
+                    UpdateHost(remember { UpdateTexts(true) })
                 }
             }
         }
