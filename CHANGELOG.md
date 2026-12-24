@@ -17,6 +17,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
 ### Wygląd
 - Animowany ekran startowy: kwadraty heatmapy zapalają się po kolei i raz pulsują. Na dole jest logo NullPointer Studio (Android 12 i nowsze). Znak studia jest też na końcu zakładki Konto.
+- Nazwy zakładek nie łamią się już w połowie słowa, a przełączniki w „Alertach dodatkowych” mieszczą się w karcie, także przy dużej czcionce.
 - Na Androidzie 15 i nowszych tytuł nie chowa się już pod zegarem, a w jasnym trybie godzina i bateria są czytelne.
 
 ## 1.3.1 (2026-11-19)
