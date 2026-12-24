@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +50,9 @@ class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        showAppSplash()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge() // the clock and battery stay readable in both the light and the dark mode
         AppUpdater.start(application)
         setContent {
             val settings by viewModel.settings.collectAsState()
@@ -82,7 +86,7 @@ private fun CommitPulseRoot(viewModel: MainViewModel) {
     var tab by remember { mutableIntStateOf(0) }
     val tabs = listOf("Podgląd", "Personalizacja", "Powiadomienia", "Konto")
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
         Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
             Text("Commit Pulse", fontSize = 34.sp, fontWeight = FontWeight.Bold)
             Row(modifier = Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {

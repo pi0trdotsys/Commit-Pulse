@@ -3,5 +3,7 @@
     <style name="Theme.CommitPulse" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@android:color/black</item>
         <item name="android:windowBackground">@android:color/black</item>
+        <!-- Android 12 reads the colour of the clock and battery from here when the splash screen ends. -->
+        <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
     </style>
 </resources>
