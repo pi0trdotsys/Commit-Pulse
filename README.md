@@ -51,7 +51,7 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 
 ### Update
 
-When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the **Konto** tab.
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the **Konto** tab.
 
 This works from version 1.4.0 on. Install the newest APK over an older version once; the settings stay. Only versions 1.0 and 1.1 have to be uninstalled first, because they have a different signature.
 

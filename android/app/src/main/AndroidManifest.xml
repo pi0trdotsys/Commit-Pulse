@@ -53,7 +53,13 @@
                 android:resource="@xml/commit_pulse_widget_info_tall" />
         </receiver>
 
-        <receiver android:name="com.commitpulse.app.update.AppUpdateReceiver" android:exported="false" />
+        <receiver android:name="com.commitpulse.app.update.AppUpdateReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
+        <service android:name="com.commitpulse.app.update.UpdateJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <activity android:name="com.commitpulse.app.update.UpdateOpenActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
     </application>
 </manifest>

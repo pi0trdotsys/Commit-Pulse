@@ -51,7 +51,7 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 
 ### Aktualizacja
 
-Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w zakładce **Konto**.
+Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz przełącznikiem w sekcji **Aktualizacje**. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w zakładce **Konto**.
 
 Działa to od wersji 1.4.0. Na starszej wersji zainstaluj raz najnowszy plik APK; ustawienia zostaną. Tylko wersje 1.0 i 1.1 trzeba najpierw odinstalować, bo mają inny podpis.
 
