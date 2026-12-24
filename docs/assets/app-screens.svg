@@ -11,10 +11,10 @@
   <rect width="1200" height="440" fill="url(#as-bg)"/>
   <rect width="1200" height="440" fill="url(#as-grid)"/>
 
-  <!-- Panel 1: Podgląd -->
+  <!-- Panel 1: Preview -->
   <g transform="translate(30, 24)">
     <rect width="268" height="392" rx="22" fill="#12161F" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Podgląd</text>
+    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Preview</text>
     <line x1="20" y1="46" x2="60" y2="46" stroke="#37D880" stroke-width="2"/>
 
     <rect x="20" y="64" width="228" height="120" rx="16" fill="#080B10"/>
@@ -30,21 +30,21 @@
 
     <g transform="translate(20, 200)">
       <rect x="0" y="0" width="228" height="46" rx="12" fill="#161B24" stroke="#37D880" stroke-opacity="0.4"/>
-      <text x="14" y="28" font-size="12" font-weight="700" fill="#F3F5F8">Heatmapa + liczba</text>
+      <text x="14" y="28" font-size="12" font-weight="700" fill="#F3F5F8">Heatmap + number</text>
       <rect x="0" y="54" width="228" height="46" rx="12" fill="#161B24" stroke="#FFFFFF" stroke-opacity="0.06"/>
       <text x="14" y="82" font-size="12" fill="#9399A0">Sparkline</text>
       <rect x="0" y="108" width="228" height="46" rx="12" fill="#161B24" stroke="#FFFFFF" stroke-opacity="0.06"/>
-      <text x="14" y="136" font-size="12" fill="#9399A0">Licznik</text>
+      <text x="14" y="136" font-size="12" fill="#9399A0">Counter</text>
     </g>
   </g>
 
   <!-- Panel 2: Personalizacja -->
   <g transform="translate(316, 24)">
     <rect width="268" height="392" rx="22" fill="#12161F" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Personalizacja</text>
+    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Customise</text>
     <line x1="20" y1="46" x2="118" y2="46" stroke="#37D880" stroke-width="2"/>
 
-    <text x="20" y="76" font-size="11" fill="#9399A0" letter-spacing="1">PALETA</text>
+    <text x="20" y="76" font-size="11" fill="#9399A0" letter-spacing="1">PALETTE</text>
     <g transform="translate(20, 86)">
       <rect x="0" y="0" width="92" height="28" rx="14" fill="#F3F5F8"/>
       <text x="46" y="18" font-size="10" font-weight="700" fill="#12161F" text-anchor="middle">GitHub green</text>
@@ -55,69 +55,69 @@
       </g>
     </g>
 
-    <text x="20" y="164" font-size="11" fill="#9399A0" letter-spacing="1">TŁO WIDGETU</text>
+    <text x="20" y="164" font-size="11" fill="#9399A0" letter-spacing="1">WIDGET BACKGROUND</text>
     <g transform="translate(20, 174)">
       <rect x="0" y="0" width="86" height="28" rx="14" fill="none" stroke="#3A4150"/>
-      <text x="43" y="18" font-size="10" fill="#9399A0" text-anchor="middle">Przezroczyste</text>
+      <text x="43" y="18" font-size="10" fill="#9399A0" text-anchor="middle">Transparent</text>
       <rect x="94" y="0" width="52" height="28" rx="14" fill="#F3F5F8"/>
-      <text x="120" y="18" font-size="10" font-weight="700" fill="#12161F" text-anchor="middle">Karta</text>
+      <text x="120" y="18" font-size="10" font-weight="700" fill="#12161F" text-anchor="middle">Card</text>
     </g>
 
-    <text x="20" y="238" font-size="11" fill="#9399A0" letter-spacing="1">CEL DZIENNY — 8</text>
+    <text x="20" y="238" font-size="11" fill="#9399A0" letter-spacing="1">DAILY GOAL — 8</text>
     <g transform="translate(20, 250)">
       <rect x="0" y="6" width="228" height="4" rx="2" fill="#2E3542"/>
       <rect x="0" y="6" width="150" height="4" rx="2" fill="#37D880"/>
       <circle cx="150" cy="8" r="8" fill="#F3F5F8"/>
     </g>
 
-    <text x="20" y="298" font-size="11" fill="#9399A0" letter-spacing="1">ZAKRES DNI</text>
+    <text x="20" y="298" font-size="11" fill="#9399A0" letter-spacing="1">DAYS SHOWN</text>
     <g transform="translate(20, 308)">
       <rect x="0" y="0" width="50" height="28" rx="14" fill="none" stroke="#3A4150"/>
-      <text x="25" y="18" font-size="10" fill="#9399A0" text-anchor="middle">7 dni</text>
+      <text x="25" y="18" font-size="10" fill="#9399A0" text-anchor="middle">7 days</text>
       <rect x="58" y="0" width="56" height="28" rx="14" fill="#F3F5F8"/>
-      <text x="86" y="18" font-size="10" font-weight="700" fill="#12161F" text-anchor="middle">14 dni</text>
+      <text x="86" y="18" font-size="10" font-weight="700" fill="#12161F" text-anchor="middle">14 days</text>
       <rect x="122" y="0" width="56" height="28" rx="14" fill="none" stroke="#3A4150"/>
-      <text x="150" y="18" font-size="10" fill="#9399A0" text-anchor="middle">30 dni</text>
+      <text x="150" y="18" font-size="10" fill="#9399A0" text-anchor="middle">30 days</text>
     </g>
   </g>
 
   <!-- Panel 3: Powiadomienia -->
   <g transform="translate(602, 24)">
     <rect width="268" height="392" rx="22" fill="#12161F" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Powiadomienia</text>
+    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Notifications</text>
     <line x1="20" y1="46" x2="112" y2="46" stroke="#37D880" stroke-width="2"/>
 
     <rect x="20" y="64" width="228" height="96" rx="16" fill="#080B10"/>
     <g transform="translate(36, 88)">
       <rect x="0" y="-12" width="18" height="18" rx="5" fill="#37D880"/>
-      <text x="26" y="1" font-size="10" fill="#9399A0">Commit Pulse · teraz</text>
-      <text x="0" y="24" font-size="13" font-weight="700" fill="#F3F5F8">Ubiegły tydzień: 47</text>
-      <text x="0" y="42" font-size="11" font-weight="700" fill="#37D880">▲ +18% <tspan fill="#9399A0" font-weight="400">vs poprz.</tspan></text>
+      <text x="26" y="1" font-size="10" fill="#9399A0">Commit Pulse · now</text>
+      <text x="0" y="24" font-size="13" font-weight="700" fill="#F3F5F8">Last week: 47</text>
+      <text x="0" y="42" font-size="11" font-weight="700" fill="#37D880">▲ +18% <tspan fill="#9399A0" font-weight="400">vs prev.</tspan></text>
     </g>
 
     <g transform="translate(20, 176)">
       <rect x="0" y="0" width="228" height="42" rx="12" fill="#161B24"/>
-      <text x="14" y="25" font-size="11" fill="#F3F5F8">Cotygodniowe podsumowanie</text>
+      <text x="14" y="25" font-size="11" fill="#F3F5F8">Weekly summary</text>
       <rect x="192" y="11" width="26" height="14" rx="7" fill="#37D880"/>
       <circle cx="211" cy="18" r="8" fill="#F3F5F8"/>
     </g>
 
-    <text x="20" y="248" font-size="11" fill="#9399A0" letter-spacing="1">DZIEŃ</text>
+    <text x="20" y="248" font-size="11" fill="#9399A0" letter-spacing="1">DAY</text>
     <g transform="translate(20, 258)" font-size="10" fill="#9399A0">
       <rect x="0" y="0" width="28" height="26" rx="13" fill="#F3F5F8"/>
-      <text x="14" y="17" fill="#12161F" font-weight="700" text-anchor="middle">Pn</text>
+      <text x="14" y="17" fill="#12161F" font-weight="700" text-anchor="middle">Mo</text>
       <rect x="32" y="0" width="28" height="26" rx="13" fill="none" stroke="#3A4150"/>
-      <text x="46" y="17" text-anchor="middle">Wt</text>
+      <text x="46" y="17" text-anchor="middle">Tu</text>
       <rect x="64" y="0" width="28" height="26" rx="13" fill="none" stroke="#3A4150"/>
-      <text x="78" y="17" text-anchor="middle">Śr</text>
+      <text x="78" y="17" text-anchor="middle">We</text>
       <rect x="96" y="0" width="28" height="26" rx="13" fill="none" stroke="#3A4150"/>
-      <text x="110" y="17" text-anchor="middle">Cz</text>
+      <text x="110" y="17" text-anchor="middle">Th</text>
     </g>
 
     <g transform="translate(20, 312)">
       <rect x="0" y="0" width="228" height="42" rx="12" fill="#161B24"/>
-      <text x="14" y="20" font-size="11" fill="#F3F5F8">Seria zagrożona</text>
-      <text x="14" y="34" font-size="9" fill="#9399A0">Ping o 20:00 bez commita</text>
+      <text x="14" y="20" font-size="11" fill="#F3F5F8">Streak at risk</text>
+      <text x="14" y="34" font-size="9" fill="#9399A0">A ping at 20:00, no commit</text>
       <rect x="192" y="13" width="26" height="14" rx="7" fill="#37D880"/>
       <circle cx="211" cy="20" r="8" fill="#F3F5F8"/>
     </g>
@@ -126,30 +126,30 @@
   <!-- Panel 4: Konto -->
   <g transform="translate(888, 24)">
     <rect width="268" height="392" rx="22" fill="#12161F" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Konto</text>
+    <text x="20" y="34" font-size="16" font-weight="700" fill="#F3F5F8">Account</text>
     <line x1="20" y1="46" x2="70" y2="46" stroke="#37D880" stroke-width="2"/>
 
     <rect x="20" y="64" width="228" height="176" rx="16" fill="#080B10"/>
     <g transform="translate(36, 90)">
       <circle cx="16" cy="0" r="16" fill="none" stroke="#5B6270" stroke-width="2"/>
-      <text x="44" y="-4" font-size="12" font-weight="700" fill="#F3F5F8">pi0trdotsys</text>
-      <text x="44" y="10" font-size="9" fill="#9399A0">Połączono · GitHub GraphQL</text>
+      <text x="44" y="-4" font-size="12" font-weight="700" fill="#F3F5F8">demo-dev</text>
+      <text x="44" y="10" font-size="9" fill="#9399A0">Connected · GitHub GraphQL</text>
 
       <rect x="0" y="34" width="196" height="34" rx="10" fill="#161B24" stroke="#2E3542"/>
       <text x="12" y="55" font-size="10" fill="#5B6270">ghp_••••••••••••••</text>
 
       <rect x="0" y="80" width="196" height="34" rx="17" fill="none" stroke="#F75D59" stroke-opacity="0.6"/>
-      <text x="98" y="101" font-size="10" font-weight="700" fill="#F75D59" text-anchor="middle">WYLOGUJ</text>
+      <text x="98" y="101" font-size="10" font-weight="700" fill="#F75D59" text-anchor="middle">SIGN OUT</text>
     </g>
 
-    <text x="20" y="270" font-size="11" fill="#9399A0" letter-spacing="1">ŹRÓDŁA AKTYWNOŚCI</text>
+    <text x="20" y="270" font-size="11" fill="#9399A0" letter-spacing="1">ACTIVITY SOURCES</text>
     <g transform="translate(20, 282)">
       <rect x="0" y="0" width="228" height="38" rx="12" fill="#161B24"/>
-      <text x="14" y="23" font-size="10" fill="#F3F5F8">Commity publiczne</text>
+      <text x="14" y="23" font-size="10" fill="#F3F5F8">Public commits</text>
       <rect x="192" y="11" width="26" height="14" rx="7" fill="#37D880"/>
       <circle cx="211" cy="18" r="8" fill="#F3F5F8"/>
       <rect x="0" y="46" width="228" height="38" rx="12" fill="#161B24"/>
-      <text x="14" y="69" font-size="10" fill="#F3F5F8">Commity prywatne</text>
+      <text x="14" y="69" font-size="10" fill="#F3F5F8">Private commits</text>
       <rect x="192" y="57" width="26" height="14" rx="7" fill="#37D880"/>
       <circle cx="211" cy="64" r="8" fill="#F3F5F8"/>
     </g>

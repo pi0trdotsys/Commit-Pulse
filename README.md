@@ -17,7 +17,7 @@
 
 </div>
 
-How do you fit the rhythm of your work into a tile two cells wide and one cell high, and still be able to read it? Commit Pulse has five answers, from the green squares you know from GitHub to one big number. The widget reads your real contributions from GitHub, and an app sets how it looks and when it reminds you about a streak. The interface is in Polish.
+How do you fit the rhythm of your work into a tile two cells wide and one cell high, and still be able to read it? Commit Pulse has five answers, from the green squares you know from GitHub to one big number. The widget reads your real contributions from GitHub, and an app sets how it looks and when it reminds you about a streak. The app is in English and Polish.
 
 The repository holds the native Android app in [`android/`](android) and, in [`src/`](src), the web mockup with made-up data in which its look was designed.
 
@@ -25,7 +25,7 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 
 ![Drawing of the five modes of the widget: heatmap with a number, line chart, counter, goal ring and 30-day heatmap](docs/assets/widget-modes.svg)
 
-![Drawing of the four tabs of the app: preview, personalisation, notifications and account](docs/assets/app-screens.svg)
+![Drawing of the four tabs of the app: preview, customise, notifications and account](docs/assets/app-screens.svg)
 
 *These are drawings, not screenshots, and they show the first version. Today the heatmap has seven rows, like the one on GitHub, and there are more settings than in the picture.*
 
@@ -35,9 +35,10 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 - **Five modes.** Heatmap with a number, a line chart of 7, 14 or 30 days, one big number, a ring that fills up to your daily goal, and a heatmap of the last 30 days.
 - **Two widgets in any size.** A horizontal 2×1 and a vertical 1×2. Both can be resized, and the horizontal one goes down to a single cell.
 - **Your colours.** GitHub green, mono, any colour given in HEX, or colours from the wallpaper (Material You, Android 12 and newer). The background can be transparent, and the minimal style hides all labels.
-- **Numbers you can check.** The card **Skąd te liczby?** (Where do these numbers come from?) lists the dates behind each of them. The trend is a difference or a percentage, as you choose.
+- **Numbers you can check.** The card **Where do these numbers come from?** lists the dates behind each of them. The trend is a difference or a percentage, as you choose.
 - **Notifications.** A summary of the week on the day and at the time you set, a warning at 20:00 when a streak is about to break, the daily goal reached, a record day, and streaks such as 7 or 30 days.
 - **Refresh in the background.** Every 15 minutes, every hour or every 6 hours. A tap on the widget opens the app or your GitHub profile, or refreshes the data.
+- **English and Polish.** The app, the widget and the notifications follow the language of the phone, or the one you choose in the **Account** tab.
 - **Updates from inside the app.** With the full list of changes, including those of skipped versions.
 
 ## Getting started
@@ -46,12 +47,12 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 
 1. On a phone with Android 8 or newer, download the APK from the [latest release](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) and open it. The first time, Android asks you to allow installing it.
 2. On GitHub, create a [personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:user&description=Commit%20Pulse) with only the `read:user` scope.
-3. In the app open the **Konto** (Account) tab, paste the token and tap **Połącz z GitHub** (Connect to GitHub).
-4. Add the Commit Pulse widget to the home screen. Choose its mode in the **Podgląd** (Preview) tab, and the colours, goal and refreshing in **Personalizacja** (Personalisation).
+3. In the app open the **Account** tab, paste the token and tap **Connect to GitHub**.
+4. Add the Commit Pulse widget to the home screen. Choose its mode in the **Preview** tab, and the colours, goal and refreshing in **Customise**.
 
 ### Update
 
-When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the **Konto** tab.
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Tap **Update** and, if Android asks, confirm; your data stays. You can also check by hand in the **Account** tab.
 
 This works from version 1.4.0 on. Install the newest APK over an older version once; the settings stay. Only versions 1.0 and 1.1 have to be uninstalled first, because they have a different signature.
 
@@ -69,7 +70,7 @@ The APK is written to `android/app/build/outputs/apk/debug/`.
 
 ## How it works
 
-![Diagram, labelled in Polish: GitHub GraphQL sends data to the Kotlin app, which feeds the widget and the settings app; the web mockup is the source of the design](docs/assets/architecture.svg)
+![Diagram: GitHub GraphQL sends data to the Kotlin app, which feeds the widget and the settings app; the web mockup is the source of the design](docs/assets/architecture.svg)
 
 The app asks the GitHub GraphQL API for your contribution calendar of the last year, saves it on the phone and draws the widget from it.
 
@@ -98,7 +99,7 @@ The same checks run in CI:
 
 ```bash
 cd android && ./gradlew testDebugUnitTest assembleDebug   # app
-bun install && bun run lint && bun run build              # mockup, in the main folder
+bun install && bun run lint && bun run test && bun run build   # mockup, in the main folder
 ```
 
 `bun run dev` starts the mockup in a browser.
@@ -110,17 +111,16 @@ bun install && bun run lint && bun run build              # mockup, in the main 
 | `…/github/` | GraphQL client and token storage |
 | `…/settings/` | Settings of the widget (DataStore) |
 | `…/work/` | Refreshing and notifications (WorkManager) |
-| `…/ui/` | Screens of the app: preview, personalisation, notifications, account |
+| `…/ui/` | Screens of the app: preview, customise, notifications, account |
 | `…/update/` | Updates from inside the app |
 | `src/` | Web mockup: widget, phone frame, notification and a generator of made-up data |
-| `docs/assets/` | Drawings used in this file |
+| `docs/assets/` | Drawings used in the READMEs, in English and (`*.pl.svg`) in Polish |
 
 ## Project status
 
 Active. Known limits:
 
-- The interface is only in Polish.
-- GitHub gives one number for each day, without a split into commits, pull requests and reviews. The switches under **Źródła aktywności** (Activity sources) in the **Konto** tab do not change anything yet.
+- GitHub gives one number for each day, without a split into commits, pull requests and reviews. The switches under **Activity sources** in the **Account** tab do not change anything yet.
 - You sign in only with a token. Signing in with a GitHub button would need a server of its own.
 - All widgets share the same settings.
 

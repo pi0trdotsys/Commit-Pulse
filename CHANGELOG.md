@@ -4,6 +4,9 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
 ## 1.4.0
 
+### Język
+- Aplikacja, widget i powiadomienia są też po angielsku. Język jest taki jak w telefonie, a w zakładce Konto możesz wybrać inny. Ustawienia i pobrane dane zostają bez zmian.
+
 ### Poprawki
 - Aplikacja nie zamyka się już przy każdym uruchomieniu po niepełnym wpisaniu godziny podsumowania, na przykład po skasowaniu trzech znaków z „09:00”. Zapisuje się tylko poprawna godzina, a błędna z wcześniejszej wersji zamienia się na 09:00.
 
