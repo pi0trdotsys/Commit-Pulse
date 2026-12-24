@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contribution squares light up, then beat once. The still picture is what Android 11 and older show. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+  <aapt:attr name="android:drawable">
+    <vector android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">
+      <group android:name="g86" android:pivotX="144" android:pivotY="144">
+        <group android:name="g45" android:pivotX="111" android:pivotY="78">
+          <path android:fillColor="#1D6442" android:pathData="M104,65h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g47" android:pivotX="144" android:pivotY="78">
+          <path android:fillColor="#1B915A" android:pathData="M137,65h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g49" android:pivotX="177" android:pivotY="78">
+          <path android:fillColor="#1D6442" android:pathData="M170,65h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g51" android:pivotX="78" android:pivotY="111">
+          <path android:fillColor="#1D6442" android:pathData="M71,98h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g53" android:pivotX="111" android:pivotY="111">
+          <path android:fillColor="#1B915A" android:pathData="M104,98h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g55" android:pivotX="144" android:pivotY="111">
+          <path android:fillColor="#4FED8A" android:pathData="M137,98h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g57" android:pivotX="177" android:pivotY="111">
+          <path android:fillColor="#1B915A" android:pathData="M170,98h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g59" android:pivotX="210" android:pivotY="111">
+          <path android:fillColor="#1A202B" android:pathData="M203,98h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g61" android:pivotX="78" android:pivotY="144">
+          <path android:fillColor="#1A202B" android:pathData="M71,131h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g63" android:pivotX="111" android:pivotY="144">
+          <path android:fillColor="#0EC073" android:pathData="M104,131h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g65" android:pivotX="144" android:pivotY="144">
+          <path android:fillColor="#0EC073" android:pathData="M137,131h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g67" android:pivotX="177" android:pivotY="144">
+          <path android:fillColor="#4FED8A" android:pathData="M170,131h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g69" android:pivotX="210" android:pivotY="144">
+          <path android:fillColor="#1D6442" android:pathData="M203,131h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g71" android:pivotX="78" android:pivotY="177">
+          <path android:fillColor="#1B915A" android:pathData="M71,164h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g73" android:pivotX="111" android:pivotY="177">
+          <path android:fillColor="#4FED8A" android:pathData="M104,164h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g75" android:pivotX="144" android:pivotY="177">
+          <path android:fillColor="#1B915A" android:pathData="M137,164h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g77" android:pivotX="177" android:pivotY="177">
+          <path android:fillColor="#0EC073" android:pathData="M170,164h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g79" android:pivotX="210" android:pivotY="177">
+          <path android:fillColor="#1D6442" android:pathData="M203,164h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g81" android:pivotX="111" android:pivotY="210">
+          <path android:fillColor="#1D6442" android:pathData="M104,197h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g83" android:pivotX="144" android:pivotY="210">
+          <path android:fillColor="#0EC073" android:pathData="M137,197h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+        <group android:name="g85" android:pivotX="177" android:pivotY="210">
+          <path android:fillColor="#1D6442" android:pathData="M170,197h14a6,6 0 0,1 6,6v14a6,6 0 0,1 -6,6h-14a6,6 0 0,1 -6,-6v-14a6,6 0 0,1 6,-6z"/>
+        </group>
+      </group>
+      <group android:name="g88" android:pivotX="144" android:pivotY="144">
+        <path android:name="p87" android:strokeColor="#4FED8A" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha="0" android:pathData="M50,144a94,94 0 1,1 188,0a94,94 0 1,1 -188,0z"/>
+      </group>
+    </vector>
+  </aapt:attr>
+  <target android:name="g86">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="1" android:valueType="floatType"/>
+            <keyframe android:fraction="0.7111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.8111" android:value="1.09" android:valueType="floatType" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+            <keyframe android:fraction="0.9778" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="1" android:valueType="floatType"/>
+            <keyframe android:fraction="0.7111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.8111" android:value="1.09" android:valueType="floatType" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+            <keyframe android:fraction="0.9778" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g45">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.1022" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.38" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.1022" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.38" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g47">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g49">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g51">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.1022" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.38" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.1022" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.38" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g53">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g55">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g57">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g59">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g61">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.16" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4378" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g63">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g65">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g67">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g69">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g71">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2178" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.4956" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g73">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.2756" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.5533" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g75">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g77">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g79">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.4489" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.7267" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.4489" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.7267" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g81">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6111" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g83">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.3911" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.6689" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g85">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.4489" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.7267" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.4489" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.7267" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/overshoot"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="g88">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0.74468" android:valueType="floatType"/>
+            <keyframe android:fraction="0.7333" android:value="0.74468" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0.74468" android:valueType="floatType"/>
+            <keyframe android:fraction="0.7333" android:value="0.74468" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="1" android:value="1" android:valueType="floatType" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+  <target android:name="p87">
+    <aapt:attr name="android:animation">
+      <set android:ordering="together">
+        <objectAnimator android:duration="900">
+          <propertyValuesHolder android:propertyName="strokeAlpha" android:valueType="floatType">
+            <keyframe android:fraction="0" android:value="0" android:valueType="floatType"/>
+            <keyframe android:fraction="0.7333" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            <keyframe android:fraction="0.7778" android:value="0.5" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+            <keyframe android:fraction="1" android:value="0" android:valueType="floatType" android:interpolator="@android:interpolator/linear"/>
+          </propertyValuesHolder>
+        </objectAnimator>
+      </set>
+    </aapt:attr>
+  </target>
+</animated-vector>
