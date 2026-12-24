@@ -20,6 +20,17 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Nazwy zakładek nie łamią się już w połowie słowa, a przełączniki w „Alertach dodatkowych” mieszczą się w karcie, także przy dużej czcionce.
 - Na Androidzie 15 i nowszych tytuł nie chowa się już pod zegarem, a w jasnym trybie godzina i bateria są czytelne.
 
+### English
+
+- The app, the widget and the notifications are in English too. The language follows the phone, and you can pick another one in the Account tab. Your settings and downloaded data stay as they were.
+- The app no longer closes at every start after the summary time was typed only in part, for example after deleting three characters of “09:00”. Only a correct time is saved, and a wrong one from an earlier version becomes 09:00.
+- The app offers a new version by itself and lists all the changes since the one you have, skipped versions included. It downloads, checks and installs it without a trip to GitHub.
+- After an update, “What's new” shows up once. The whole history of changes is in the Account tab.
+- Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+- Animated start screen: the squares of the heatmap light up one by one and pulse once. The NullPointer Studio logo is at the bottom (Android 12 and newer). The studio mark is also at the end of the Account tab.
+- Tab names no longer break in the middle of a word, and the switches in “More alerts” fit inside the card, also with a large font.
+- On Android 15 and newer the title no longer hides under the clock, and in light mode the clock and the battery are readable.
+
 ## 1.3.1 (2026-11-19)
 
 ### Co nowego
