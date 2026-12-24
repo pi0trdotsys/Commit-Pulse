@@ -8,9 +8,12 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { WEEKDAYS, type TextKey } from "@/lib/i18n";
+import { tr, useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 import { PhoneFrame } from "@/components/widget/PhoneFrame";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { NotificationMock } from "@/components/widget/NotificationMock";
 import { WidgetPreview, HeatmapStrip } from "@/components/widget/WidgetPreview";
 import { HISTORY, lastN, streak, sum, todayCount, weekOverWeek } from "@/lib/mock-commits";
@@ -27,17 +30,15 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Commit Pulse — makieta widgetu 2x1 na Androida" },
+      { title: tr("siteTitle") },
       {
         name: "description",
-        content:
-          "Interaktywna makieta widgetu 2x1 z heatmapą commitów, licznikiem dnia, serią i porównaniem tydzień do tygodnia oraz ekranami aplikacji konfiguracyjnej.",
+        content: tr("siteDescription"),
       },
-      { property: "og:title", content: "Commit Pulse — makieta widgetu 2x1 na Androida" },
+      { property: "og:title", content: tr("siteTitle") },
       {
         property: "og:description",
-        content:
-          "Heatmapa 14 dni, duża liczba commitów, streak i delta tydzień/tydzień — klikalny konfigurator widgetu.",
+        content: tr("siteShortDescription"),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -91,6 +92,7 @@ function Section({
 }
 
 function Index() {
+  const { language, tr } = useLanguage();
   const [s, setS] = useState<WidgetSettings>(DEFAULT_SETTINGS);
   const set = <K extends keyof WidgetSettings>(k: K, v: WidgetSettings[K]) =>
     setS((prev) => ({ ...prev, [k]: v }));
@@ -101,24 +103,28 @@ function Index() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-6 py-8">
+        <div className="mx-auto flex max-w-6xl justify-end px-6 pt-4">
+          <LanguageSwitch />
+        </div>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-6 pb-8 pt-4">
           <div>
             <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
-              Makieta · Android widget 2×1
+              {tr("eyebrow")}
             </p>
             <h1 className="font-display mt-2 text-5xl leading-none tracking-tight">
               Commit&nbsp;Pulse
             </h1>
-            <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-              Heatmapa 14 dni + duża liczba commitów dzisiaj + seria w rogu, a pod spodem porównanie
-              tydzień do tygodnia. Reszta trybów przełączalna w aplikacji.
-            </p>
+            <p className="mt-2 max-w-lg text-sm text-muted-foreground">{tr("intro")}</p>
           </div>
           <div className="flex gap-6 text-right">
-            <Stat label="dziś" value={String(todayCount())} />
-            <Stat label="seria" value={`${streak()} dni`} />
-            <Stat label="7 dni" value={String(sum(lastN(HISTORY, 7)))} />
-            <Stat label="w/w" value={wow.label} accent={wow.direction === "down" ? "down" : "up"} />
+            <Stat label={tr("today")} value={String(todayCount())} />
+            <Stat label={tr("streak")} value={tr("days", streak())} />
+            <Stat label={tr("days", 7)} value={String(sum(lastN(HISTORY, 7)))} />
+            <Stat
+              label={tr("weekOverWeek")}
+              value={wow.label}
+              accent={wow.direction === "down" ? "down" : "up"}
+            />
           </div>
         </div>
       </header>
@@ -126,13 +132,21 @@ function Index() {
       <div className="mx-auto max-w-6xl px-6 py-10">
         <Tabs defaultValue="preview" className="gap-8">
           <TabsList className="grid w-full max-w-2xl grid-cols-4">
-            <TabsTrigger value="preview">Podgląd</TabsTrigger>
-            <TabsTrigger value="style">Personalizacja</TabsTrigger>
-            <TabsTrigger value="notify">Powiadomienia</TabsTrigger>
-            <TabsTrigger value="account">Konto</TabsTrigger>
+            <TabsTrigger className="px-1 text-[11px] sm:text-sm" value="preview">
+              {tr("tabPreview")}
+            </TabsTrigger>
+            <TabsTrigger className="px-1 text-[11px] sm:text-sm" value="style">
+              {tr("tabStyle")}
+            </TabsTrigger>
+            <TabsTrigger className="px-1 text-[11px] sm:text-sm" value="notify">
+              {tr("tabNotify")}
+            </TabsTrigger>
+            <TabsTrigger className="px-1 text-[11px] sm:text-sm" value="account">
+              {tr("tabAccount")}
+            </TabsTrigger>
           </TabsList>
 
-          {/* 1 — podgląd i tryby */}
+          {/* 1 — preview and modes */}
           <TabsContent value="preview" className="grid gap-10 lg:grid-cols-[auto_1fr]">
             <PhoneFrame>
               <WidgetPreview settings={s} scale={1.42} />
@@ -147,10 +161,7 @@ function Index() {
             </PhoneFrame>
 
             <div className="space-y-4">
-              <Section
-                title="Tryb wizualizacji"
-                hint="Kliknij, żeby zobaczyć podmianę na ekranie głównym."
-              >
+              <Section title={tr("modes")} hint={tr("modesHint")}>
                 <div className="space-y-3">
                   {MODES.map((m) => (
                     <button
@@ -167,8 +178,8 @@ function Index() {
                         <WidgetPreview settings={{ ...s, mode: m.id }} scale={0.78} />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold">{m.name}</p>
-                        <p className="text-xs text-muted-foreground">{m.desc}</p>
+                        <p className="text-sm font-semibold">{tr(m.name)}</p>
+                        <p className="text-xs text-muted-foreground">{tr(m.desc)}</p>
                       </div>
                     </button>
                   ))}
@@ -177,17 +188,17 @@ function Index() {
             </div>
           </TabsContent>
 
-          {/* 2 — personalizacja */}
+          {/* 2 — style */}
           <TabsContent value="style" className="grid gap-10 lg:grid-cols-[auto_1fr]">
             <div className="lg:sticky lg:top-8 lg:self-start">
               <div className="rounded-3xl bg-widget-deep p-6 ring-1 ring-widget-line">
                 <WidgetPreview settings={s} scale={1.55} />
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Podgląd na żywo · 180 × 70 dp</p>
+              <p className="mt-3 text-xs text-muted-foreground">{tr("livePreview")}</p>
             </div>
 
             <div className="grid gap-8 sm:grid-cols-2">
-              <Section title="Paleta">
+              <Section title={tr("palette")}>
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(PALETTES) as Palette[]).map((p) => (
                     <Chip key={p} active={s.palette === p} onClick={() => set("palette", p)}>
@@ -202,23 +213,23 @@ function Index() {
                 </div>
               </Section>
 
-              <Section title="Tło widgetu">
+              <Section title={tr("surface")}>
                 <div className="flex flex-wrap gap-2">
                   {(
                     [
-                      ["transparent", "Przezroczyste"],
-                      ["card", "Karta"],
-                      ["dark", "Ciemna karta"],
-                    ] as [Surface, string][]
+                      ["transparent", "surfaceTransparent"],
+                      ["card", "surfaceCard"],
+                      ["dark", "surfaceDark"],
+                    ] as [Surface, TextKey][]
                   ).map(([v, label]) => (
                     <Chip key={v} active={s.surface === v} onClick={() => set("surface", v)}>
-                      {label}
+                      {tr(label)}
                     </Chip>
                   ))}
                 </div>
               </Section>
 
-              <Section title={`Cel dzienny — ${s.goal} commitów`}>
+              <Section title={tr("goal", s.goal)}>
                 <Slider
                   value={[s.goal]}
                   min={1}
@@ -228,37 +239,37 @@ function Index() {
                 />
               </Section>
 
-              <Section title="Zakres dni">
+              <Section title={tr("range")}>
                 <div className="flex gap-2">
                   {([7, 14, 30] as Range[]).map((r) => (
                     <Chip key={r} active={s.range === r} onClick={() => set("range", r)}>
-                      {r} dni
+                      {tr("days", r)}
                     </Chip>
                   ))}
                 </div>
               </Section>
 
-              <Section title="Odświeżanie">
+              <Section title={tr("refresh")}>
                 <div className="flex gap-2">
                   {(["15m", "1h", "6h"] as const).map((r) => (
                     <Chip key={r} active={s.refresh === r} onClick={() => set("refresh", r)}>
-                      {r === "15m" ? "15 min" : r === "1h" ? "1 godz." : "6 godz."}
+                      {tr(`refresh${r}`)}
                     </Chip>
                   ))}
                 </div>
               </Section>
 
-              <Section title="Akcja tapnięcia">
+              <Section title={tr("tapAction")}>
                 <div className="flex flex-wrap gap-2">
                   {(
                     [
-                      ["app", "Otwórz aplikację"],
-                      ["profile", "Profil GitHub"],
-                      ["refresh", "Odśwież"],
-                    ] as [WidgetSettings["tapAction"], string][]
+                      ["app", "tapApp"],
+                      ["profile", "tapProfile"],
+                      ["refresh", "tapRefresh"],
+                    ] as [WidgetSettings["tapAction"], TextKey][]
                   ).map(([v, label]) => (
                     <Chip key={v} active={s.tapAction === v} onClick={() => set("tapAction", v)}>
-                      {label}
+                      {tr(label)}
                     </Chip>
                   ))}
                 </div>
@@ -266,23 +277,20 @@ function Index() {
             </div>
           </TabsContent>
 
-          {/* 3 — powiadomienia */}
+          {/* 3 — notifications */}
           <TabsContent value="notify" className="grid gap-10 lg:grid-cols-[auto_1fr]">
-            <PhoneFrame statusLabel="Pon 9:00">
+            <PhoneFrame statusLabel={tr("mondayMorning")}>
               <NotificationMock settings={s} />
               <div className="mt-3 rounded-2xl bg-widget-surface/50 p-3 text-[11px] text-widget-muted">
-                Przesuń, aby odrzucić · Otwórz podsumowanie
+                {tr("swipeHint")}
               </div>
             </PhoneFrame>
 
             <div className="space-y-8">
-              <Section
-                title="Podsumowanie tygodnia"
-                hint="Wysyłane po zamknięciu minionego tygodnia."
-              >
+              <Section title={tr("digest")} hint={tr("digestHint")}>
                 <Card className="flex flex-row items-center justify-between p-4">
                   <Label htmlFor="digest" className="text-sm">
-                    Włącz cotygodniowe podsumowanie
+                    {tr("digestSwitch")}
                   </Label>
                   <Switch
                     id="digest"
@@ -293,9 +301,9 @@ function Index() {
 
                 <div className="flex flex-wrap items-end gap-4">
                   <div className="space-y-2">
-                    <Label className="text-xs text-muted-foreground">Dzień</Label>
+                    <Label className="text-xs text-muted-foreground">{tr("day")}</Label>
                     <div className="flex gap-1.5">
-                      {["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"].map((d, i) => (
+                      {WEEKDAYS[language].map((d, i) => (
                         <Chip
                           key={d}
                           active={s.digestDay === i + 1}
@@ -307,7 +315,7 @@ function Index() {
                     </div>
                   </div>
                   <div className="w-28 space-y-2">
-                    <Label className="text-xs text-muted-foreground">Godzina</Label>
+                    <Label className="text-xs text-muted-foreground">{tr("hour")}</Label>
                     <Input
                       type="time"
                       value={s.digestHour}
@@ -317,14 +325,12 @@ function Index() {
                 </div>
               </Section>
 
-              <Section title="Alerty dodatkowe">
+              <Section title={tr("alerts")}>
                 <Card className="divide-y divide-border p-0">
                   <div className="flex items-center justify-between p-4">
                     <div>
-                      <p className="text-sm">Seria zagrożona</p>
-                      <p className="text-xs text-muted-foreground">
-                        Ping o 20:00, jeśli dziś brak commita.
-                      </p>
+                      <p className="text-sm">{tr("alertStreak")}</p>
+                      <p className="text-xs text-muted-foreground">{tr("alertStreakDetails")}</p>
                     </div>
                     <Switch
                       checked={s.alertStreak}
@@ -333,9 +339,9 @@ function Index() {
                   </div>
                   <div className="flex items-center justify-between p-4">
                     <div>
-                      <p className="text-sm">Cel dzienny osiągnięty</p>
+                      <p className="text-sm">{tr("alertGoal")}</p>
                       <p className="text-xs text-muted-foreground">
-                        Krótkie potwierdzenie po {s.goal} commitach.
+                        {tr("alertGoalDetails", s.goal)}
                       </p>
                     </div>
                     <Switch checked={s.alertGoal} onCheckedChange={(v) => set("alertGoal", v)} />
@@ -343,10 +349,7 @@ function Index() {
                 </Card>
               </Section>
 
-              <Section
-                title="Ostatnie 14 dni"
-                hint="Dane, na których liczona jest delta tydzień/tydzień."
-              >
+              <Section title={tr("last14")} hint={tr("last14Hint")}>
                 <div className="rounded-2xl bg-widget-deep p-5 ring-1 ring-widget-line">
                   <HeatmapStrip
                     days={lastN(HISTORY, 14)}
@@ -357,10 +360,10 @@ function Index() {
                   />
                   <div className="mt-4 flex gap-6 text-xs text-muted-foreground">
                     <span>
-                      Ten tydzień: <span className="text-foreground">{wow.thisWeek}</span>
+                      {tr("thisWeek")} <span className="text-foreground">{wow.thisWeek}</span>
                     </span>
                     <span>
-                      Poprzedni: <span className="text-foreground">{wow.lastWeek}</span>
+                      {tr("previousWeek")} <span className="text-foreground">{wow.lastWeek}</span>
                     </span>
                     <span style={{ color: pal.accent }}>{wow.label}</span>
                   </div>
@@ -369,33 +372,33 @@ function Index() {
             </div>
           </TabsContent>
 
-          {/* 4 — konto */}
+          {/* 4 — account */}
           <TabsContent value="account" className="max-w-md space-y-6">
-            <Section title="Połącz z GitHub" hint="Makieta — brak realnej integracji.">
+            <Section title={tr("connect")} hint={tr("connectHint")}>
               <Card className="space-y-4 p-6">
-                <Button className="w-full">Zaloguj przez GitHub (OAuth)</Button>
+                <Button className="w-full">{tr("signIn")}</Button>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                  <span className="h-px flex-1 bg-border" /> albo{" "}
+                  <span className="h-px flex-1 bg-border" /> {tr("or")}{" "}
                   <span className="h-px flex-1 bg-border" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="pat" className="text-xs text-muted-foreground">
-                    Personal Access Token (scope: read:user, repo)
+                    {tr("tokenLabel")}
                   </Label>
                   <Input id="pat" placeholder="ghp_••••••••••••••••" />
                 </div>
                 <Button variant="secondary" className="w-full">
-                  Zapisz token
+                  {tr("saveToken")}
                 </Button>
               </Card>
             </Section>
 
-            <Section title="Źródła aktywności">
+            <Section title={tr("sources")}>
               <Card className="divide-y divide-border p-0 text-sm">
-                {["Commity publiczne", "Commity prywatne", "Pull requesty", "Review'y"].map(
+                {(["sourcePublic", "sourcePrivate", "sourcePulls", "sourceReviews"] as const).map(
                   (x, i) => (
                     <div key={x} className="flex items-center justify-between p-4">
-                      <span>{x}</span>
+                      <span>{tr(x)}</span>
                       <Switch defaultChecked={i < 2} />
                     </div>
                   ),

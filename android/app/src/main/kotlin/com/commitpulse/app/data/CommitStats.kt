@@ -9,7 +9,8 @@ import kotlin.math.roundToInt
 /** Liczba kontrybucji GitHub (commity, PR-y, issues, code review) danego dnia. */
 data class DayCommit(val date: LocalDate, val count: Int)
 
-val PL_WEEKDAYS = listOf("Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "So")
+/** Dwuliterowe nazwy dni od poniedziałku. */
+val WEEKDAYS: List<String> get() = tr("Pn Wt Śr Cz Pt So Nd", "Mo Tu We Th Fr Sa Su").split(" ")
 
 fun List<DayCommit>.lastN(n: Int): List<DayCommit> = if (size <= n) this else subList(size - n, size)
 

@@ -1,9 +1,12 @@
 import { GitCommitHorizontal } from "lucide-react";
-import { HISTORY, PL_WEEKDAYS, lastN, sum, weekOverWeek } from "@/lib/mock-commits";
+import { useLanguage } from "@/lib/language";
+import { WEEKDAYS } from "@/lib/i18n";
+import { HISTORY, lastN, sum, weekOverWeek } from "@/lib/mock-commits";
 import { PALETTES, type WidgetSettings } from "@/lib/widget-settings";
 import { HeatmapStrip } from "./WidgetPreview";
 
 export function NotificationMock({ settings }: { settings: WidgetSettings }) {
+  const { language, tr } = useLanguage();
   const pal = PALETTES[settings.palette];
   const wow = weekOverWeek();
   const week = lastN(HISTORY, 7);
@@ -20,17 +23,17 @@ export function NotificationMock({ settings }: { settings: WidgetSettings }) {
         </span>
         <span>Commit Pulse</span>
         <span>·</span>
-        <span>teraz</span>
+        <span>{tr("now")}</span>
       </div>
 
       <p className="mt-2 text-sm font-semibold text-widget-fg">
-        Ubiegły tydzień: {sum(week)} commitów
+        {tr("lastWeekCommits", sum(week))}
       </p>
       <p className="mt-0.5 flex items-center gap-1.5 text-[12px]">
         <span style={{ color: up ? pal.accent : "oklch(0.68 0.19 25)" }}>
           {up ? "▲" : "▼"} {wow.label}
         </span>
-        <span className="text-widget-muted">vs poprzedni tydzień</span>
+        <span className="text-widget-muted">{tr("versusPreviousWeek")}</span>
       </p>
 
       <div className="mt-3 flex items-end gap-2">
@@ -39,7 +42,7 @@ export function NotificationMock({ settings }: { settings: WidgetSettings }) {
       <div className="mt-1 flex gap-1 text-[8px] text-widget-muted">
         {week.map((d, i) => (
           <span key={i} className="w-4 text-center">
-            {PL_WEEKDAYS[d.date.getDay()]}
+            {WEEKDAYS[language][(d.date.getDay() + 6) % 7]}
           </span>
         ))}
       </div>

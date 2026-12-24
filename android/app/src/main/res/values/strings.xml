@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Commit Pulse</string>
-    <string name="widget_description">Heatmapa aktywności commitów, licznik dnia i seria — widget 2×1.</string>
-    <string name="widget_description_tall">Ta sama heatmapa w pionowym formacie 1×2 — więcej tygodni w wąskim widgecie.</string>
-    <string name="widget_label_tall">Commit Pulse (1×2, pionowy)</string>
+    <string name="app_name" translatable="false">Commit Pulse</string>
+    <string name="widget_description">Your contribution graph, today’s count and the streak — a 2×1 widget.</string>
+    <string name="widget_description_tall">The same graph in a vertical 1×2 format — more weeks in a narrow widget.</string>
+    <string name="widget_label_tall">Commit Pulse (1×2, vertical)</string>
 </resources>

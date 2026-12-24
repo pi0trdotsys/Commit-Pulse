@@ -1,6 +1,7 @@
 package com.commitpulse.app.ui
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -29,13 +30,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.commitpulse.app.data.AppLanguage
+import com.commitpulse.app.data.days
 import com.commitpulse.app.data.summarize
 import java.time.LocalDate
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.ui.screens.AccountScreen
 import com.commitpulse.app.ui.screens.NotificationsScreen
 import com.commitpulse.app.ui.screens.PersonalizationScreen
@@ -49,17 +54,21 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         showAppSplash()
         super.onCreate(savedInstanceState)
+        AppLanguage.refresh(this)
         enableEdgeToEdge() // the clock and battery stay readable in both the light and the dark mode
         AppUpdater.start(application)
         setContent {
             val settings by viewModel.settings.collectAsState()
+            val polish by AppLanguage.polish.collectAsState()
             CommitPulseTheme(materialYou = settings.materialYou) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     CommitPulseRoot(viewModel)
-                    UpdateHost(remember { UpdateTexts(true) })
+                    UpdateHost(remember(polish) { UpdateTexts(polish) })
                 }
             }
         }
@@ -83,17 +92,22 @@ private fun CommitPulseRoot(viewModel: MainViewModel) {
         }
     }
 
-    var tab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Podgląd", "Personalizacja", "Powiadomienia", "Konto")
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    val tabs = listOf(
+        tr("Podgląd", "Preview"),
+        tr("Personalizacja", "Customise"),
+        tr("Powiadomienia", "Notifications"),
+        tr("Konto", "Account"),
+    )
 
     Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
         Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
             Text("Commit Pulse", fontSize = 34.sp, fontWeight = FontWeight.Bold)
             Row(modifier = Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                StatItem("dziś", summary.todayCount.toString())
-                StatItem("seria", "${summary.streak} dni")
-                StatItem("7 dni", summary.last7.toString())
-                StatItem("vs poprz. 7", summary.trend.label(settings.trendFormat))
+                StatItem(tr("dziś", "today"), summary.todayCount.toString())
+                StatItem(tr("seria", "streak"), days(summary.streak))
+                StatItem(tr("7 dni", "7 days"), summary.last7.toString())
+                StatItem(tr("vs poprz. 7", "vs prev. 7"), summary.trend.label(settings.trendFormat))
             }
         }
 

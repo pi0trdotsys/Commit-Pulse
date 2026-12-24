@@ -39,7 +39,7 @@
 
   <g transform="translate(72, 170)">
     <text x="0" y="0" font-size="19" fill="#9399A0" letter-spacing="0.2">
-      Twoja aktywność programistyczna, jako widget 2×1 na ekranie głównym.
+      Your coding activity as a 2×1 widget on the home screen.
     </text>
     <text x="0" y="32" font-size="14" fill="#5B6270" letter-spacing="2.5">
       TANSTACK START · KOTLIN · JETPACK GLANCE · GITHUB GRAPHQL
@@ -48,9 +48,9 @@
 
   <g transform="translate(72, 250)">
     <rect x="0" y="0" width="168" height="40" rx="20" fill="none" stroke="url(#chipStroke)" stroke-width="1.5"/>
-    <text x="84" y="26" font-size="14" font-weight="700" fill="#4FED8A" text-anchor="middle" letter-spacing="0.5">WEB MAKIETA</text>
+    <text x="84" y="26" font-size="14" font-weight="700" fill="#4FED8A" text-anchor="middle" letter-spacing="0.5">WEB MOCKUP</text>
     <rect x="188" y="0" width="168" height="40" rx="20" fill="none" stroke="#2E3542" stroke-width="1.5"/>
-    <text x="272" y="26" font-size="14" font-weight="700" fill="#E5E8EB" text-anchor="middle" letter-spacing="0.5">NATYWNY ANDROID</text>
+    <text x="272" y="26" font-size="14" font-weight="700" fill="#E5E8EB" text-anchor="middle" letter-spacing="0.5">NATIVE ANDROID</text>
   </g>
 
   <!-- widget mock -->
@@ -59,7 +59,7 @@
     <rect x="0" y="0" width="330" height="170" rx="20" fill="#1B1F27" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.08"/>
 
     <text x="24" y="66" font-size="58" font-weight="800" fill="#F3F5F8" letter-spacing="-1">12</text>
-    <text x="98" y="66" font-size="15" fill="#9399A0" letter-spacing="1.5">DZIŚ</text>
+    <text x="98" y="66" font-size="15" fill="#9399A0" letter-spacing="1.5">TODAY</text>
 
     <g transform="translate(232, 28)">
       <rect x="0" y="0" width="76" height="30" rx="15" fill="#37D880" fill-opacity="0.16"/>
@@ -68,7 +68,7 @@
 
     <g transform="translate(24, 90)" font-size="15" font-weight="700">
       <text x="0" y="0" fill="#37D880">▲ +18%</text>
-      <text x="72" y="0" fill="#9399A0" font-weight="400">vs ub. tydz.</text>
+      <text x="72" y="0" fill="#9399A0" font-weight="400">vs last wk</text>
     </g>
 
     <g transform="translate(24, 118)">

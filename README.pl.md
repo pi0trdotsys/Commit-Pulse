@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" width="100%" alt="Commit Pulse: rysunek widżetu z dzisiejszą liczbą, serią i rzędem zielonych kwadratów">
+<img src="docs/assets/hero.pl.svg" width="100%" alt="Commit Pulse: rysunek widżetu z dzisiejszą liczbą, serią i rzędem zielonych kwadratów">
 
 # Commit Pulse
 
@@ -17,15 +17,15 @@
 
 </div>
 
-Jak zmieścić rytm swojej pracy w kafelku szerokim na dwa pola i wysokim na jedno, żeby dało się go odczytać? Commit Pulse ma pięć odpowiedzi, od zielonych kwadratów znanych z GitHuba po jedną dużą liczbę. Widżet czyta Twoją prawdziwą aktywność z GitHuba, a w aplikacji ustawiasz, jak wygląda i kiedy przypomina o serii. Aplikacja jest po polsku.
+Jak zmieścić rytm swojej pracy w kafelku szerokim na dwa pola i wysokim na jedno, żeby dało się go odczytać? Commit Pulse ma pięć odpowiedzi, od zielonych kwadratów znanych z GitHuba po jedną dużą liczbę. Widżet czyta Twoją prawdziwą aktywność z GitHuba, a w aplikacji ustawiasz, jak wygląda i kiedy przypomina o serii. Aplikacja jest po polsku i po angielsku.
 
 W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [`src/`](src), webowa makieta ze zmyślonymi danymi, w której powstał jej wygląd.
 
 ## Zrzuty ekranu
 
-![Rysunek pięciu trybów widżetu: heatmapa z liczbą, wykres liniowy, licznik, pierścień celu i heatmapa z 30 dni](docs/assets/widget-modes.svg)
+![Rysunek pięciu trybów widżetu: heatmapa z liczbą, wykres liniowy, licznik, pierścień celu i heatmapa z 30 dni](docs/assets/widget-modes.pl.svg)
 
-![Rysunek czterech zakładek aplikacji: podgląd, personalizacja, powiadomienia i konto](docs/assets/app-screens.svg)
+![Rysunek czterech zakładek aplikacji: podgląd, personalizacja, powiadomienia i konto](docs/assets/app-screens.pl.svg)
 
 *To rysunki, a nie zrzuty ekranu, i pokazują pierwszą wersję. Dziś heatmapa ma siedem wierszy, jak na GitHubie, a ustawień jest więcej niż na obrazku.*
 
@@ -38,6 +38,7 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 - **Liczby, które możesz sprawdzić.** Karta **Skąd te liczby?** wypisuje daty, z których każda wynika. Trend to różnica albo procent, zależnie od wyboru.
 - **Powiadomienia.** Podsumowanie tygodnia w wybrany dzień i o wybranej godzinie, ostrzeżenie o 20:00, gdy seria może się urwać, osiągnięty cel dzienny, rekord dnia oraz serie, na przykład 7 lub 30 dni.
 - **Odświeżanie w tle.** Co 15 minut, co godzinę albo co 6 godzin. Dotknięcie widżetu otwiera aplikację lub Twój profil na GitHubie albo odświeża dane.
+- **Po polsku i po angielsku.** Aplikacja, widżet i powiadomienia mówią językiem telefonu albo tym, który wybierzesz w zakładce **Konto**.
 - **Aktualizacje z wnętrza aplikacji.** Z pełną listą zmian, także z pominiętych wersji.
 
 ## Jak zacząć
@@ -69,7 +70,7 @@ Plik APK powstaje w `android/app/build/outputs/apk/debug/`.
 
 ## Jak to działa
 
-![Schemat: GitHub GraphQL przekazuje dane aplikacji w Kotlinie, a ona widżetowi i ekranom ustawień; webowa makieta to źródło wyglądu](docs/assets/architecture.svg)
+![Schemat: GitHub GraphQL przekazuje dane aplikacji w Kotlinie, a ona widżetowi i ekranom ustawień; webowa makieta to źródło wyglądu](docs/assets/architecture.pl.svg)
 
 Aplikacja pyta GitHub GraphQL API o Twój kalendarz aktywności z ostatniego roku, zapisuje go na telefonie i rysuje z niego widżet.
 
@@ -98,7 +99,7 @@ To samo sprawdza CI:
 
 ```bash
 cd android && ./gradlew testDebugUnitTest assembleDebug   # aplikacja
-bun install && bun run lint && bun run build              # makieta, w głównym folderze
+bun install && bun run lint && bun run test && bun run build   # makieta, w głównym folderze
 ```
 
 `bun run dev` uruchamia makietę w przeglądarce.
@@ -113,13 +114,12 @@ bun install && bun run lint && bun run build              # makieta, w głównym
 | `…/ui/` | Ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto |
 | `…/update/` | Aktualizacje z wnętrza aplikacji |
 | `src/` | Webowa makieta: widżet, ramka telefonu, powiadomienie i generator zmyślonych danych |
-| `docs/assets/` | Rysunki użyte w tym pliku |
+| `docs/assets/` | Rysunki użyte w plikach README: po angielsku i (`*.pl.svg`) po polsku |
 
 ## Status projektu
 
 Projekt aktywny. Znane ograniczenia:
 
-- Aplikacja jest tylko po polsku.
 - GitHub podaje jedną liczbę na dzień, bez podziału na commity, pull requesty i review. Przełączniki **Źródła aktywności** w zakładce **Konto** jeszcze niczego nie zmieniają.
 - Zalogujesz się tylko tokenem. Logowanie przyciskiem GitHuba wymagałoby własnego serwera.
 - Wszystkie widżety mają wspólne ustawienia.

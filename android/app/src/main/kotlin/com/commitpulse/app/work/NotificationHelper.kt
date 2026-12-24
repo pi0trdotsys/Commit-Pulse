@@ -8,7 +8,9 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.commitpulse.app.data.DayCommit
+import com.commitpulse.app.data.commitsWord
 import com.commitpulse.app.data.lastCompleteWeek
+import com.commitpulse.app.data.tr
 import com.commitpulse.app.data.weeklyDigestText
 import com.commitpulse.app.ui.MainActivity
 import java.time.LocalDate
@@ -29,10 +31,10 @@ object NotificationHelper {
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_DIGEST, "Podsumowanie tygodnia", NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL_DIGEST, tr("Podsumowanie tygodnia", "Weekly summary"), NotificationManager.IMPORTANCE_DEFAULT),
         )
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ALERTS, "Alerty aktywności", NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL_ALERTS, tr("Alerty aktywności", "Activity alerts"), NotificationManager.IMPORTANCE_DEFAULT),
         )
     }
 
@@ -50,7 +52,7 @@ object NotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_DIGEST)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Commit Pulse — podsumowanie tygodnia")
+            .setContentTitle(tr("Commit Pulse — podsumowanie tygodnia", "Commit Pulse — weekly summary"))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(contentIntent(context))
@@ -63,8 +65,8 @@ object NotificationHelper {
     fun showStreakAtRisk(context: Context) {
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Seria zagrożona 🔥")
-            .setContentText("Dziś jeszcze brak kontrybucji — nie przerywaj serii.")
+            .setContentTitle(tr("Seria zagrożona 🔥", "Streak at risk 🔥"))
+            .setContentText(tr("Dziś jeszcze brak kontrybucji — nie przerywaj serii.", "No contributions yet today — keep the streak going."))
             .setContentIntent(contentIntent(context))
             .setAutoCancel(true)
             .build()
@@ -75,13 +77,22 @@ object NotificationHelper {
     /** Motywujące powiadomienie przy przekroczeniu kolejnego kamienia milowego serii commitów. */
     fun showStreakMilestone(context: Context, streakDays: Int) {
         val body = when {
-            streakDays < 14 -> "Rozkręcasz się! $streakDays dni z rzędu — złap tempo i jedź dalej."
-            streakDays < 50 -> "$streakDays dni bez przerwy. To już nawyk, nie przypadek — świetna robota."
-            else -> "$streakDays dni serii! Niewielu tu dociera — to naprawdę imponujący wynik."
+            streakDays < 14 -> tr(
+                "Rozkręcasz się! $streakDays dni z rzędu — złap tempo i jedź dalej.",
+                "You’re getting going! $streakDays days in a row — find your pace and carry on.",
+            )
+            streakDays < 50 -> tr(
+                "$streakDays dni bez przerwy. To już nawyk, nie przypadek — świetna robota.",
+                "$streakDays days without a break. That’s a habit, not luck — great work.",
+            )
+            else -> tr(
+                "$streakDays dni serii! Niewielu tu dociera — to naprawdę imponujący wynik.",
+                "A $streakDays-day streak! Few get this far — that’s truly impressive.",
+            )
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Seria $streakDays dni! 🔥")
+            .setContentTitle(tr("Seria $streakDays dni! 🔥", "$streakDays-day streak! 🔥"))
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(contentIntent(context))
@@ -93,10 +104,13 @@ object NotificationHelper {
 
     /** Motywujące powiadomienie, gdy dzisiejsza liczba commitów pobije dotychczasowy rekord. */
     fun showPersonalBest(context: Context, count: Int) {
-        val text = "Nowy rekord dnia: $count commitów. Najlepszy wynik w historii tego widgetu!"
+        val text = tr(
+            "Nowy rekord dnia: $count ${commitsWord(count)}. Najlepszy wynik w historii tego widgetu!",
+            "New daily record: $count ${commitsWord(count)}. The best result this widget has seen!",
+        )
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Nowy rekord dnia 🚀")
+            .setContentTitle(tr("Nowy rekord dnia 🚀", "New daily record 🚀"))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(contentIntent(context))
@@ -109,8 +123,8 @@ object NotificationHelper {
     fun showGoalReached(context: Context, goal: Int) {
         val notification = NotificationCompat.Builder(context, CHANNEL_ALERTS)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Cel dzienny osiągnięty 🎯")
-            .setContentText("Masz już $goal commitów dzisiaj. Świetna robota!")
+            .setContentTitle(tr("Cel dzienny osiągnięty 🎯", "Daily goal reached 🎯"))
+            .setContentText(tr("Masz już $goal ${commitsWord(goal)} dzisiaj. Świetna robota!", "You already have $goal ${commitsWord(goal)} today. Great work!"))
             .setContentIntent(contentIntent(context))
             .setAutoCancel(true)
             .build()
