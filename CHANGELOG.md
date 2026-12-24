@@ -18,6 +18,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 ### Wygląd
 - Animowany ekran startowy: kwadraty heatmapy zapalają się po kolei i raz pulsują. Na dole jest logo NullPointer Studio (Android 12 i nowsze). Znak studia jest też na końcu zakładki Konto.
 - Nazwy zakładek nie łamią się już w połowie słowa, a przełączniki w „Alertach dodatkowych” mieszczą się w karcie, także przy dużej czcionce.
+- W jasnym motywie widać też wyłączone przełączniki. Wcześniej ich obrys zlewał się z kartą.
 - Na Androidzie 15 i nowszych tytuł nie chowa się już pod zegarem, a w jasnym trybie godzina i bateria są czytelne.
 
 ### English
@@ -29,6 +30,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
 - Animated start screen: the squares of the heatmap light up one by one and pulse once. The NullPointer Studio logo is at the bottom (Android 12 and newer). The studio mark is also at the end of the Account tab.
 - Tab names no longer break in the middle of a word, and the switches in “More alerts” fit inside the card, also with a large font.
+- In light mode you can also see switches that are off. Their outline used to blend into the card.
 - On Android 15 and newer the title no longer hides under the clock, and in light mode the clock and the battery are readable.
 
 ## 1.3.1 (2026-11-19)
