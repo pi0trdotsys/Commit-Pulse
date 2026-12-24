@@ -58,12 +58,13 @@ liczby.
 
 | | |
 |---|---|
-| 🔥 **Heatmapa + streak** | 14 dni aktywności, licznik dnia, seria z rogu w stylu GitHuba |
+| 🔥 **Heatmapa + streak** | Do 52 tygodni aktywności (tyle, ile się zmieści, albo stała liczba), licznik dnia, seria z rogu w stylu GitHuba |
 | 📈 **Sparkline** | Krzywa trendu ostatnich dni zamiast siatki kwadratów |
 | 🔢 **Licznik** | Duża liczba + delta tydzień do tygodnia |
 | 🎯 **Pierścień celu** | Wizualny postęp do dziennego celu commitów |
 | 🗓️ **Heatmapa 30 dni** | Kompaktowy widok całego miesiąca rytmu pracy |
-| 🎨 **3 palety kolorów** | GitHub green / Mono / Custom amber |
+| 🎨 **Kolory** | GitHub green, mono, własny kolor HEX albo kolory Material You z tapety (Android 12+) |
+| 📐 **Dwa widgety** | Widget 2×1 i pionowy 1×2, oba ze zmienianym rozmiarem |
 | 🔐 **Prawdziwe dane** | GitHub GraphQL (`contributionsCollection`), token szyfrowany w Android Keystore |
 | 🔔 **Powiadomienia** | Cotygodniowe podsumowanie, alert zagrożonej serii, alert osiągniętego celu |
 | ⏱️ **Auto-odświeżanie** | WorkManager w tle - co 15 min / 1 godz. / 6 godz. |

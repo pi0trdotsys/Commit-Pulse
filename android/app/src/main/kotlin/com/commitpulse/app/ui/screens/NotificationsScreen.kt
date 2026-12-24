@@ -14,6 +14,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,15 +26,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import com.commitpulse.app.data.CommitSummary
+import com.commitpulse.app.data.DEFAULT_DIGEST_HOUR
 import com.commitpulse.app.data.DayCommit
 import com.commitpulse.app.data.WidgetSettings
 import com.commitpulse.app.data.lastN
+import com.commitpulse.app.data.normalizeHour
 import com.commitpulse.app.ui.components.Chip
 import com.commitpulse.app.ui.components.ChipRow
 import com.commitpulse.app.ui.components.HeatmapStrip
 import com.commitpulse.app.ui.components.NotificationMock
 import com.commitpulse.app.ui.components.PhoneFrame
 import com.commitpulse.app.ui.components.Section
+import com.commitpulse.app.ui.theme.WidgetColors
 import com.commitpulse.app.ui.theme.widgetTheme
 
 private val DAY_LABELS = listOf("Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd")
@@ -75,13 +82,7 @@ fun NotificationsScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Godzina", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-                OutlinedTextField(
-                    value = settings.digestHour,
-                    onValueChange = { v -> onUpdate { it.copy(digestHour = v) } },
-                    modifier = Modifier.width(120.dp),
-                    singleLine = true,
-                    placeholder = { Text("09:00") },
-                )
+                HourField(settings.digestHour) { hour -> onUpdate { it.copy(digestHour = hour) } }
             }
         }
 
@@ -145,5 +146,27 @@ fun NotificationsScreen(
                 }
             }
         }
+    }
+}
+
+/** W trakcie wpisywania pole może zawierać „09:”, ale zapisujemy tylko pełną, poprawną godzinę. */
+@Composable
+private fun HourField(saved: String, onSave: (String) -> Unit) {
+    var input by remember(saved) { mutableStateOf(saved) }
+    val valid = normalizeHour(input) != null
+
+    OutlinedTextField(
+        value = input,
+        onValueChange = { new ->
+            input = new
+            normalizeHour(new)?.let(onSave)
+        },
+        modifier = Modifier.width(120.dp),
+        singleLine = true,
+        isError = !valid,
+        placeholder = { Text(DEFAULT_DIGEST_HOUR) },
+    )
+    if (!valid) {
+        Text("Wpisz godzinę jako GG:MM. Do tego czasu obowiązuje $saved.", fontSize = 11.sp, color = WidgetColors.trendDown)
     }
 }

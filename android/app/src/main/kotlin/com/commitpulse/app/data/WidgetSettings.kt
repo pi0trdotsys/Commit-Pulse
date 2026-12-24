@@ -33,7 +33,7 @@ data class WidgetSettings(
     val tapAction: TapAction = TapAction.OPEN_APP,
     val weeklyDigest: Boolean = true,
     val digestDay: Int = 1, // 1=Mon..7=Sun (ISO)
-    val digestHour: String = "09:00",
+    val digestHour: String = DEFAULT_DIGEST_HOUR,
     val alertStreak: Boolean = true,
     val alertGoal: Boolean = false,
     val alertMilestones: Boolean = true,

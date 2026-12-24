@@ -46,12 +46,13 @@ The design is built around one question: *how do you fit the rhythm of your work
 
 | | |
 |---|---|
-| 🔥 **Heatmap + streak** | 14 days of activity, a day counter, a GitHub-style streak corner |
+| 🔥 **Heatmap + streak** | Up to 52 weeks of activity (as many as fit, or a fixed number), a day counter, a GitHub-style streak corner |
 | 📈 **Sparkline** | A trend curve of the last few days instead of a grid of squares |
 | 🔢 **Counter** | A big number + week-over-week delta |
 | 🎯 **Goal ring** | Visual progress towards the daily commit goal |
 | 🗓️ **30-day heatmap** | A compact view of the whole month's rhythm |
-| 🎨 **3 colour palettes** | GitHub green / Mono / Custom amber |
+| 🎨 **Colours** | GitHub green, mono, your own HEX colour, or Material You colours from the wallpaper (Android 12+) |
+| 📐 **Two widgets** | A 2×1 widget and a vertical 1×2 one, both resizable |
 | 🔐 **Real data** | GitHub GraphQL (`contributionsCollection`), token encrypted in the Android Keystore |
 | 🔔 **Notifications** | Weekly summary, streak-at-risk alert, goal-reached alert |
 | ⏱️ **Auto-refresh** | WorkManager in the background - every 15 min / 1 h / 6 h |
