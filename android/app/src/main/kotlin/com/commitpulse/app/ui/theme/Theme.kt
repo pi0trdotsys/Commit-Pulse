@@ -19,7 +19,7 @@ private val LightColors = lightColorScheme(
     onBackground = Color(0xFF0B0E17),
     onSurface = Color(0xFF0B0E17),
     surfaceVariant = Color(0xFFF1F3F8),
-    outline = Color(0xFFDCE0E8),
+    outline = Color(0xFF757E8E), // także obrys wyłączonego przełącznika: musi być widoczny na jasnej karcie
 )
 
 private val DarkColors = darkColorScheme(

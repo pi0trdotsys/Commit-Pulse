@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" width="100%" alt="Commit Pulse: a drawing of the widget with today's count, the streak and a row of green squares">
+<img src="docs/screenshots/en/widget-large.png" width="560" alt="The Commit Pulse widget: green squares of the last weeks, today's count and the streak">
 
 # Commit Pulse
 
@@ -13,7 +13,7 @@
 ![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
 [![License](https://img.shields.io/github/license/pi0trdotsys/Commit-Pulse)](LICENSE)
 
-[**Download**](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) · [Changelog (in Polish)](CHANGELOG.md) · [Report a problem](https://github.com/pi0trdotsys/Commit-Pulse/issues)
+[**Download**](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/pi0trdotsys/Commit-Pulse/issues)
 
 </div>
 
@@ -23,11 +23,27 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 
 ## Screenshots
 
-![Drawing of the five modes of the widget: heatmap with a number, line chart, counter, goal ring and 30-day heatmap](docs/assets/widget-modes.svg)
+The five modes of the 2×1 widget on the home screen:
 
-![Drawing of the four tabs of the app: preview, customise, notifications and account](docs/assets/app-screens.svg)
+| Heatmap + number | Sparkline | Counter |
+|---|---|---|
+| <img src="docs/screenshots/en/widget-heatmap.png" width="240" alt="Green squares of the last weeks, 7 contributions today, 21 more than in the previous 7 days, a 23-day streak"> | <img src="docs/screenshots/en/widget-line.png" width="240" alt="A line of the last 14 days with the number for today"> | <img src="docs/screenshots/en/widget-counter.png" width="240" alt="A big number 7 and the change from the previous 7 days"> |
 
-*These are drawings, not screenshots, and they show the first version. Today the heatmap has seven rows, like the one on GitHub, and there are more settings than in the picture.*
+| Goal ring | 30-day heatmap |
+|---|---|
+| <img src="docs/screenshots/en/widget-goal.png" width="240" alt="A ring filled in seven eighths of the daily goal, with the streak next to it"> | <img src="docs/screenshots/en/widget-30-days.png" width="240" alt="Green squares of the last 30 days"> |
+
+The app, where you choose the look:
+
+| Preview | Customise | Dark mode |
+|---|---|---|
+| <img src="docs/screenshots/en/preview.png" width="250" alt="Preview tab: the widget in three sizes and the list of modes"> | <img src="docs/screenshots/en/customise.png" width="250" alt="Customise tab: minimal style, Material You and the palette"> | <img src="docs/screenshots/en/preview-dark.png" width="250" alt="Preview tab in dark mode"> |
+
+The weekly summary:
+
+<img src="docs/screenshots/en/notification.png" width="480" alt="Notification: Last week 54 contributions, 5 more than the week before">
+
+The contributions are made up.
 
 ## Features
 
@@ -114,7 +130,8 @@ bun install && bun run lint && bun run test && bun run build   # mockup, in the 
 | `…/ui/` | Screens of the app: preview, customise, notifications, account |
 | `…/update/` | Updates from inside the app |
 | `src/` | Web mockup: widget, phone frame, notification and a generator of made-up data |
-| `docs/assets/` | Drawings used in the READMEs, in English and (`*.pl.svg`) in Polish |
+| `docs/screenshots/` | Pictures used in the READMEs, in English (`en`) and in Polish (`pl`) |
+| `docs/assets/` | The diagram of how the app works, in both languages |
 
 ## Project status
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.pl.svg" width="100%" alt="Commit Pulse: rysunek widżetu z dzisiejszą liczbą, serią i rzędem zielonych kwadratów">
+<img src="docs/screenshots/pl/widget-large.png" width="560" alt="Widżet Commit Pulse: zielone kwadraty z ostatnich tygodni, dzisiejsza liczba i seria">
 
 # Commit Pulse
 
@@ -23,11 +23,27 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 
 ## Zrzuty ekranu
 
-![Rysunek pięciu trybów widżetu: heatmapa z liczbą, wykres liniowy, licznik, pierścień celu i heatmapa z 30 dni](docs/assets/widget-modes.pl.svg)
+Pięć trybów widżetu 2×1 na ekranie głównym:
 
-![Rysunek czterech zakładek aplikacji: podgląd, personalizacja, powiadomienia i konto](docs/assets/app-screens.pl.svg)
+| Heatmapa + liczba | Sparkline | Licznik |
+|---|---|---|
+| <img src="docs/screenshots/pl/widget-heatmap.png" width="240" alt="Zielone kwadraty z ostatnich tygodni, dziś 7 kontrybucji, o 21 więcej niż w poprzednich 7 dniach, seria 23 dni"> | <img src="docs/screenshots/pl/widget-line.png" width="240" alt="Linia z ostatnich 14 dni i dzisiejsza liczba"> | <img src="docs/screenshots/pl/widget-counter.png" width="240" alt="Duża liczba 7 i zmiana względem poprzednich 7 dni"> |
 
-*To rysunki, a nie zrzuty ekranu, i pokazują pierwszą wersję. Dziś heatmapa ma siedem wierszy, jak na GitHubie, a ustawień jest więcej niż na obrazku.*
+| Pierścień celu | Heatmapa 30 dni |
+|---|---|
+| <img src="docs/screenshots/pl/widget-goal.png" width="240" alt="Pierścień wypełniony w siedmiu ósmych dziennego celu, obok seria"> | <img src="docs/screenshots/pl/widget-30-days.png" width="240" alt="Zielone kwadraty z ostatnich 30 dni"> |
+
+Aplikacja, w której wybierasz wygląd:
+
+| Podgląd | Personalizacja | Ciemny motyw |
+|---|---|---|
+| <img src="docs/screenshots/pl/preview.png" width="250" alt="Zakładka Podgląd: widżet w trzech rozmiarach i lista trybów"> | <img src="docs/screenshots/pl/customise.png" width="250" alt="Zakładka Personalizacja: styl minimalistyczny, Material You i paleta"> | <img src="docs/screenshots/pl/preview-dark.png" width="250" alt="Zakładka Podgląd w ciemnym motywie"> |
+
+Podsumowanie tygodnia:
+
+<img src="docs/screenshots/pl/notification.png" width="480" alt="Powiadomienie: miniony tydzień 54 kontrybucje, o 5 więcej niż tydzień wcześniej">
+
+Kontrybucje są zmyślone.
 
 ## Funkcje
 
@@ -114,7 +130,8 @@ bun install && bun run lint && bun run test && bun run build   # makieta, w gł�
 | `…/ui/` | Ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto |
 | `…/update/` | Aktualizacje z wnętrza aplikacji |
 | `src/` | Webowa makieta: widżet, ramka telefonu, powiadomienie i generator zmyślonych danych |
-| `docs/assets/` | Rysunki użyte w plikach README: po angielsku i (`*.pl.svg`) po polsku |
+| `docs/screenshots/` | Obrazy użyte w plikach README, po angielsku (`en`) i po polsku (`pl`) |
+| `docs/assets/` | Schemat działania aplikacji w obu językach |
 
 ## Status projektu
 
