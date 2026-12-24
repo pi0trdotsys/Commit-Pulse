@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.commitpulse.app.data.DEFAULT_DIGEST_HOUR
 import com.commitpulse.app.data.WidgetSettings
+import com.commitpulse.app.data.normalizeHour
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -57,10 +59,9 @@ object WorkScheduler {
     }
 
     /** Wylicza opóźnienie do najbliższego wystąpienia [targetHour] (HH:mm), opcjonalnie w dzień ISO 1..7 (Pn..Nd). */
-    private fun initialDelayMillis(targetIsoDay: Int?, targetHour: String): Long {
-        val (h, m) = targetHour.split(":").map { it.toIntOrNull() ?: 0 }
-        val now = LocalDateTime.now()
-        var target = now.toLocalDate().atTime(LocalTime.of(h, m))
+    internal fun initialDelayMillis(targetIsoDay: Int?, targetHour: String, now: LocalDateTime = LocalDateTime.now()): Long {
+        // Plan powstaje przy każdym starcie aplikacji, więc zła godzina z pamięci nie może go zatrzymać.
+        var target = now.toLocalDate().atTime(LocalTime.parse(normalizeHour(targetHour) ?: DEFAULT_DIGEST_HOUR))
         if (targetIsoDay != null) {
             while (target.dayOfWeek.value != targetIsoDay || !target.isAfter(now)) {
                 target = target.plusDays(1)

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.commitpulse.app.data.DEFAULT_CUSTOM_COLOR_HEX
+import com.commitpulse.app.data.DEFAULT_DIGEST_HOUR
 import com.commitpulse.app.data.DayCommit
 import com.commitpulse.app.data.GRID_WEEK_OPTIONS
 import com.commitpulse.app.data.Palette
@@ -18,6 +19,7 @@ import com.commitpulse.app.data.TapAction
 import com.commitpulse.app.data.WidgetMode
 import com.commitpulse.app.data.WidgetSettings
 import com.commitpulse.app.data.normalizeHexColor
+import com.commitpulse.app.data.normalizeHour
 import com.commitpulse.app.data.toDayCommitList
 import com.commitpulse.app.data.toJson
 import com.commitpulse.app.github.GitHubAccount
@@ -76,7 +78,7 @@ class SettingsRepository(private val context: Context) {
             tapAction = prefs[Keys.TAP_ACTION]?.let { runCatching { TapAction.valueOf(it) }.getOrNull() } ?: TapAction.OPEN_APP,
             weeklyDigest = prefs[Keys.WEEKLY_DIGEST] ?: true,
             digestDay = prefs[Keys.DIGEST_DAY] ?: 1,
-            digestHour = prefs[Keys.DIGEST_HOUR] ?: "09:00",
+            digestHour = prefs[Keys.DIGEST_HOUR]?.let(::normalizeHour) ?: DEFAULT_DIGEST_HOUR,
             alertStreak = prefs[Keys.ALERT_STREAK] ?: true,
             alertGoal = prefs[Keys.ALERT_GOAL] ?: false,
             alertMilestones = prefs[Keys.ALERT_MILESTONES] ?: true,
