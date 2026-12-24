@@ -10,6 +10,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 ### Aktualizacje
 - Aplikacja sama proponuje nową wersję i wypisuje wszystkie zmiany od tej, którą masz, także z pominiętych wersji. Pobiera ją, sprawdza i instaluje bez wychodzenia na GitHuba.
 - Po aktualizacji raz pokazuje się „Co nowego”, a cała historia zmian jest w zakładce Konto.
+- Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 
 ### Wygląd
 - Animowany ekran startowy: kwadraty heatmapy zapalają się po kolei i raz pulsują. Na dole jest logo NullPointer Studio (Android 12 i nowsze). Znak studia jest też na końcu zakładki Konto.
