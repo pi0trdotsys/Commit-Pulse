@@ -3,6 +3,8 @@ package com.commitpulse.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -43,6 +45,7 @@ import com.commitpulse.app.ui.components.Section
 import com.commitpulse.app.ui.theme.WidgetColors
 import com.commitpulse.app.ui.theme.widgetTheme
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NotificationsScreen(
     settings: WidgetSettings,
@@ -146,7 +149,7 @@ fun NotificationsScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 HeatmapStrip(history.lastN(14), pal.heat, 20.dp, 5.dp, 4.dp)
-                Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                     Text(tr("Ostatnie 7 dni", "Last 7 days") + ": ${summary.last7}", fontSize = 12.sp, color = com.commitpulse.app.ui.theme.WidgetColors.fg)
                     Text(tr("Wcześniejsze 7 dni", "Previous 7 days") + ": ${summary.previous7}", fontSize = 12.sp, color = com.commitpulse.app.ui.theme.WidgetColors.fg)
                     Text(summary.trend.diffLabel, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.accent)
