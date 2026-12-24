@@ -1,149 +1,129 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="Commit Pulse" width="100%" />
-
-<br/>
+<img src="docs/assets/hero.svg" width="100%" alt="Commit Pulse: rysunek widżetu z dzisiejszą liczbą, serią i rzędem zielonych kwadratów">
 
 # Commit Pulse
 
-**2×1 Android widget with a GitHub activity heatmap · Widżet 2×1 na Androida z heatmapą aktywności GitHub**
+**Widżet na Androida z Twoim wykresem aktywności z GitHuba: wystarczy spojrzeć na ekran główny, zamiast otwierać kolejną kartę przeglądarki.**
 
 [🇬🇧 English](README.md) · 🇵🇱 Polski
 
 [![CI](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/pi0trdotsys/Commit-Pulse)](LICENSE)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white)](android)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Glance-4285F4?logo=jetpackcompose&logoColor=white)](android)
-[![TanStack Start](https://img.shields.io/badge/TanStack%20Start-React-EB4432?logo=react&logoColor=white)](src)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](android)
+[![Wydanie](https://img.shields.io/github/v/release/pi0trdotsys/Commit-Pulse)](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+[![Licencja](https://img.shields.io/github/license/pi0trdotsys/Commit-Pulse)](LICENSE)
+
+[**Pobierz**](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) · [Historia zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/pi0trdotsys/Commit-Pulse/issues)
 
 </div>
 
-## O projekcie
+Jak zmieścić rytm swojej pracy w kafelku szerokim na dwa pola i wysokim na jedno, żeby dało się go odczytać? Commit Pulse ma pięć odpowiedzi, od zielonych kwadratów znanych z GitHuba po jedną dużą liczbę. Widżet czyta Twoją prawdziwą aktywność z GitHuba, a w aplikacji ustawiasz, jak wygląda i kiedy przypomina o serii. Aplikacja jest po polsku.
 
-**Commit Pulse** to widget 2×1 na ekran główny Androida, który pokazuje Twoją
-codzienną aktywność programistyczną na GitHubie - dokładnie tak, jak
-kontribution graph na GitHubie, ale zawsze na wyciągnięcie kciuka, bez
-odpalania przeglądarki.
-
-Repozytorium zawiera dwie realizacje tego samego pomysłu:
-
-- **web makieta** (`src/`) - interaktywny prototyp w TanStack Start + React,
-  służący do projektowania wyglądu widgetu i aplikacji konfiguracyjnej na
-  fikcyjnych danych,
-- **natywna aplikacja Android** (`android/`) - pełnoprawny port w Kotlinie:
-  prawdziwy widget (Jetpack Glance) zasilany realnymi danymi z GitHub GraphQL
-  API, plus aplikacja konfiguracyjna w Jetpack Compose.
-
-Design zbudowany wokół jednego pytania: *jak zmieścić rytm swojej pracy w
-2×1 kafelku, nie tracąc przy tym czytelności?* Stąd pięć trybów wizualizacji,
-paleta kolorów oparta o oklch i typografia z naciskiem na duże, wyraziste
-liczby.
+W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [`src/`](src), webowa makieta ze zmyślonymi danymi, w której powstał jej wygląd.
 
 ## Zrzuty ekranu
 
-#### Widget - 5 trybów wizualizacji
+![Rysunek pięciu trybów widżetu: heatmapa z liczbą, wykres liniowy, licznik, pierścień celu i heatmapa z 30 dni](docs/assets/widget-modes.svg)
 
-<img src="docs/assets/widget-modes.svg" alt="Tryby widgetu: heatmapa, sparkline, licznik, pierścień celu, heatmapa 30 dni" width="100%" />
+![Rysunek czterech zakładek aplikacji: podgląd, personalizacja, powiadomienia i konto](docs/assets/app-screens.svg)
 
-#### Aplikacja konfiguracyjna
-
-<img src="docs/assets/app-screens.svg" alt="Cztery ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto" width="100%" />
-
-> Zrzuty ekranu są wektorowymi (SVG) rekonstrukcjami rzeczywistego UI -
-> zbudowanymi z tych samych tokenów kolorów co produkcyjny kod, żeby README
-> renderowało się ostro na każdym ekranie i w każdym motywie.
+*To rysunki, a nie zrzuty ekranu, i pokazują pierwszą wersję. Dziś heatmapa ma siedem wierszy, jak na GitHubie, a ustawień jest więcej niż na obrazku.*
 
 ## Funkcje
 
-| | |
-|---|---|
-| 🔥 **Heatmapa + streak** | Do 52 tygodni aktywności (tyle, ile się zmieści, albo stała liczba), licznik dnia, seria z rogu w stylu GitHuba |
-| 📈 **Sparkline** | Krzywa trendu ostatnich dni zamiast siatki kwadratów |
-| 🔢 **Licznik** | Duża liczba + delta tydzień do tygodnia |
-| 🎯 **Pierścień celu** | Wizualny postęp do dziennego celu commitów |
-| 🗓️ **Heatmapa 30 dni** | Kompaktowy widok całego miesiąca rytmu pracy |
-| 🎨 **Kolory** | GitHub green, mono, własny kolor HEX albo kolory Material You z tapety (Android 12+) |
-| 📐 **Dwa widgety** | Widget 2×1 i pionowy 1×2, oba ze zmienianym rozmiarem |
-| 🔐 **Prawdziwe dane** | GitHub GraphQL (`contributionsCollection`), token szyfrowany w Android Keystore |
-| 🔔 **Powiadomienia** | Cotygodniowe podsumowanie, alert zagrożonej serii, alert osiągniętego celu |
-| ⬇️ **Aktualizacje w aplikacji** | Wypisuje wszystkie zmiany od zainstalowanej wersji, potem pobiera nową, sprawdza ją i instaluje ([`CHANGELOG.md`](CHANGELOG.md)) |
-| ⏱️ **Auto-odświeżanie** | WorkManager w tle - co 15 min / 1 godz. / 6 godz. |
-
-## Technologie
-
-**Android (`android/`)**
-Kotlin · Jetpack Compose (Material 3) · Jetpack Glance (App Widgets) ·
-DataStore · WorkManager · Retrofit + kotlinx.serialization · GitHub GraphQL API ·
-androidx.security-crypto
-
-**Web makieta (`src/`)**
-TanStack Start · React · TypeScript · Tailwind CSS · shadcn/ui
+- **Wykres aktywności jak na GitHubie.** Do 52 tygodni, tyle, ile się zmieści, albo stała liczba, z dzisiejszą liczbą, serią i zmianą względem poprzednich 7 dni.
+- **Pięć trybów.** Heatmapa z liczbą, wykres liniowy z 7, 14 lub 30 dni, jedna duża liczba, pierścień, który zapełnia się do dziennego celu, i heatmapa z ostatnich 30 dni.
+- **Dwa widżety w dowolnym rozmiarze.** Poziomy 2×1 i pionowy 1×2. W obu można zmieniać rozmiar, a poziomy da się zmniejszyć do jednego pola.
+- **Twoje kolory.** Zielony z GitHuba, mono, dowolny kolor zapisany w HEX albo kolory z tapety (Material You, od Androida 12). Tło może być przezroczyste, a styl minimalistyczny ukrywa wszystkie napisy.
+- **Liczby, które możesz sprawdzić.** Karta **Skąd te liczby?** wypisuje daty, z których każda wynika. Trend to różnica albo procent, zależnie od wyboru.
+- **Powiadomienia.** Podsumowanie tygodnia w wybrany dzień i o wybranej godzinie, ostrzeżenie o 20:00, gdy seria może się urwać, osiągnięty cel dzienny, rekord dnia oraz serie, na przykład 7 lub 30 dni.
+- **Odświeżanie w tle.** Co 15 minut, co godzinę albo co 6 godzin. Dotknięcie widżetu otwiera aplikację lub Twój profil na GitHubie albo odświeża dane.
+- **Aktualizacje z wnętrza aplikacji.** Z pełną listą zmian, także z pominiętych wersji.
 
 ## Jak zacząć
 
-Pobierz APK z sekcji [Releases](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) albo uruchom ze źródeł.
+### Instalacja
 
-### Web makieta
+1. Na telefonie z Androidem 8 lub nowszym pobierz plik APK z [najnowszego wydania](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) i go otwórz. Za pierwszym razem Android poprosi o zgodę na instalację.
+2. Na GitHubie utwórz [token dostępu (Personal access token, classic)](https://github.com/settings/tokens/new?scopes=read:user&description=Commit%20Pulse) z samym zakresem `read:user`.
+3. W aplikacji otwórz zakładkę **Konto**, wklej token i dotknij **Połącz z GitHub**.
+4. Dodaj widżet Commit Pulse do ekranu głównego. Tryb wybierzesz w zakładce **Podgląd**, a kolory, cel i odświeżanie w zakładce **Personalizacja**.
 
-```sh
-npm install
-npm run dev
-```
+### Aktualizacja
 
-### Aplikacja Android
+Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w zakładce **Konto**.
 
-```sh
-cd android
+Działa to od wersji 1.4.0. Na starszej wersji zainstaluj raz najnowszy plik APK; ustawienia zostaną. Tylko wersje 1.0 i 1.1 trzeba najpierw odinstalować, bo mają inny podpis.
+
+### Budowanie ze źródeł
+
+Potrzebne są JDK 17 lub nowszy i Android SDK (platforma 36).
+
+```bash
+git clone https://github.com/pi0trdotsys/Commit-Pulse.git
+cd Commit-Pulse/android
 ./gradlew assembleDebug
 ```
 
-APK trafia do `android/app/build/outputs/apk/debug/app-debug.apk`. Do
-zalogowania w zakładce **Konto** potrzebny jest GitHub Personal Access Token
-(classic) ze scope `read:user` - token jest szyfrowany lokalnie i nigdy nie
-opuszcza urządzenia poza wywołaniami do `api.github.com`.
+Plik APK powstaje w `android/app/build/outputs/apk/debug/`.
+
+## Jak to działa
+
+![Schemat: GitHub GraphQL przekazuje dane aplikacji w Kotlinie, a ona widżetowi i ekranom ustawień; webowa makieta to źródło wyglądu](docs/assets/architecture.svg)
+
+Aplikacja pyta GitHub GraphQL API o Twój kalendarz aktywności z ostatniego roku, zapisuje go na telefonie i rysuje z niego widżet.
+
+- **Aktywność** (contributions) to razem commity, pull requesty, zgłoszenia (issues) i review, tak jak zielone kwadraty na Twoim profilu. Prywatne repozytoria liczą się tylko wtedy, gdy na profilu GitHuba włączysz pokazywanie prywatnej aktywności.
+- **Trend** to suma z ostatnich 7 dni, razem z dzisiejszym, minus suma z 7 dni wcześniej. Okno przesuwa się codziennie, więc w poniedziałek nie zaczyna od zera.
+- **Seria** to liczba dni z rzędu z jakąkolwiek aktywnością. Pusty dzisiejszy dzień nie przerywa jej, dopóki trwa.
+- **Kolor kwadratu** zależy od najbardziej pracowitego dnia widocznego na wykresie.
+
+## Prywatność
+
+- Projekt nie ma własnego serwera, reklam ani analityki. Aplikacja łączy się tylko z GitHubem.
+- Token jest zaszyfrowany kluczem z Android Keystore i trafia tylko do `api.github.com`. Wylogowanie usuwa go z telefonu.
+- Z GitHuba aplikacja czyta Twój login, adres zdjęcia profilowego i liczbę aktywności w każdym dniu. Nie czyta kodu ani nazw repozytoriów.
+- Ustawienia i pobrane liczby zostają na telefonie. Może je objąć kopia zapasowa Androida.
+- Po otwarciu aplikacja pyta też GitHuba o nowe wersje, a pobiera je za Twoją zgodą. Jak każda strona, GitHub widzi Twój adres IP.
+
+## Technologie
+
+- **Aplikacja:** Kotlin, Jetpack Compose z Material 3, Glance w widżecie, WorkManager do odświeżania i powiadomień.
+- **Dane:** GitHub GraphQL API przez Retrofit i kotlinx.serialization, DataStore na ustawienia, AndroidX Security Crypto na token.
+- **Webowa makieta:** TypeScript, React, TanStack Start, Tailwind CSS, shadcn/ui.
+
+## Dla deweloperów
+
+To samo sprawdza CI:
+
+```bash
+cd android && ./gradlew testDebugUnitTest assembleDebug   # aplikacja
+bun install && bun run lint && bun run build              # makieta, w głównym folderze
+```
+
+`bun run dev` uruchamia makietę w przeglądarce.
+
+| Ścieżka | Co tam jest |
+|---|---|
+| `android/app/src/main/kotlin/com/commitpulse/app/widget/` | Oba widżety i ich pięć trybów |
+| `…/data/` | Statystyki i układ widżetu, bez kodu Androida |
+| `…/github/` | Klient GraphQL i przechowywanie tokenu |
+| `…/settings/` | Ustawienia widżetu (DataStore) |
+| `…/work/` | Odświeżanie i powiadomienia (WorkManager) |
+| `…/ui/` | Ekrany aplikacji: podgląd, personalizacja, powiadomienia, konto |
+| `…/update/` | Aktualizacje z wnętrza aplikacji |
+| `src/` | Webowa makieta: widżet, ramka telefonu, powiadomienie i generator zmyślonych danych |
+| `docs/assets/` | Rysunki użyte w tym pliku |
 
 ## Status projektu
 
-Aktywny.
+Projekt aktywny. Znane ograniczenia:
+
+- Aplikacja jest tylko po polsku.
+- GitHub podaje jedną liczbę na dzień, bez podziału na commity, pull requesty i review. Przełączniki **Źródła aktywności** w zakładce **Konto** jeszcze niczego nie zmieniają.
+- Zalogujesz się tylko tokenem. Logowanie przyciskiem GitHuba wymagałoby własnego serwera.
+- Wszystkie widżety mają wspólne ustawienia.
 
 ## Licencja
 
-MIT - zobacz [LICENSE](LICENSE).
-
-## Architektura
-
-<img src="docs/assets/architecture.svg" alt="Przepływ danych: GitHub GraphQL → repozytoria Kotlin → widget Glance i aplikacja Compose" width="100%" />
-
-## Struktura repozytorium
-
-```text
-.
-├── src/                  # web makieta (TanStack Start + React)
-│   ├── components/widget/ # WidgetPreview, PhoneFrame, NotificationMock
-│   └── lib/               # generator danych, tokeny ustawień
-├── android/              # natywna aplikacja Kotlin
-│   └── app/src/main/kotlin/com/commitpulse/app/
-│       ├── widget/        # Glance AppWidget (5 trybów)
-│       ├── github/        # klient GraphQL + bezpieczne przechowywanie tokenu
-│       ├── settings/      # DataStore z ustawieniami widgetu
-│       ├── work/          # WorkManager: odświeżanie i powiadomienia
-│       └── ui/            # ekrany Compose (podgląd, personalizacja, powiadomienia, konto)
-└── docs/assets/          # ilustracje SVG użyte w tym README
-```
-
-## Znane ograniczenia
-
-- GitHub GraphQL zwraca łączną liczbę kontrybucji (commity + PR-y + review'y +
-  issues) w rozbiciu dziennym - bez podziału per typ, stąd przełączniki
-  „Pull requesty” / „Review'y” w zakładce Konto są na razie tylko wizualne.
-- Logowanie działa przez Personal Access Token; przycisk OAuth z makiety nie
-  jest podłączony (wymagałby własnego backendu do wymiany client secret).
-- Ustawienia widgetu są globalne dla całej aplikacji - nie ma osobnej
-  konfiguracji per instancja widgetu, zgodnie z pierwotną makietą.
-
----
-
-<div align="center">
-<sub>Zbudowane z myślą o tych, którzy wolą zerknąć na ekran główny niż otwierać kolejną kartę przeglądarki.</sub>
-</div>
+[MIT](LICENSE).
