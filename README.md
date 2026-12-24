@@ -1,130 +1,129 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="Commit Pulse" width="100%" />
-
-<br/>
+<img src="docs/assets/hero.svg" width="100%" alt="Commit Pulse: a drawing of the widget with today's count, the streak and a row of green squares">
 
 # Commit Pulse
 
-**2×1 Android widget with a GitHub activity heatmap · Widżet 2×1 na Androida z heatmapą aktywności GitHub**
+**Android widget with your GitHub contribution graph, for a glance at the home screen instead of another browser tab.**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
 [![CI](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Commit-Pulse/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/pi0trdotsys/Commit-Pulse)](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
 [![License](https://img.shields.io/github/license/pi0trdotsys/Commit-Pulse)](LICENSE)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white)](android)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Glance-4285F4?logo=jetpackcompose&logoColor=white)](android)
-[![TanStack Start](https://img.shields.io/badge/TanStack%20Start-React-EB4432?logo=react&logoColor=white)](src)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](android)
+
+[**Download**](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) · [Changelog (in Polish)](CHANGELOG.md) · [Report a problem](https://github.com/pi0trdotsys/Commit-Pulse/issues)
 
 </div>
 
-## About
+How do you fit the rhythm of your work into a tile two cells wide and one cell high, and still be able to read it? Commit Pulse has five answers, from the green squares you know from GitHub to one big number. The widget reads your real contributions from GitHub, and an app sets how it looks and when it reminds you about a streak. The interface is in Polish.
 
-**Commit Pulse** is a 2×1 Android home-screen widget that shows your daily coding activity on GitHub - exactly like GitHub's contribution graph, but always within thumb's reach, without opening a browser.
-
-The repository contains two implementations of the same idea:
-
-- **web mockup** (`src/`) - an interactive prototype in TanStack Start + React, used to design the look of the widget and the settings app on fictional data,
-- **native Android app** (`android/`) - a full port in Kotlin: a real widget (Jetpack Glance) fed with real data from the GitHub GraphQL API, plus a settings app in Jetpack Compose.
-
-The design is built around one question: *how do you fit the rhythm of your work into a 2×1 tile without losing legibility?* Hence five visualisation modes, a colour palette based on oklch and typography that favours large, expressive numbers.
+The repository holds the native Android app in [`android/`](android) and, in [`src/`](src), the web mockup with made-up data in which its look was designed.
 
 ## Screenshots
 
-#### Widget - 5 visualisation modes
+![Drawing of the five modes of the widget: heatmap with a number, line chart, counter, goal ring and 30-day heatmap](docs/assets/widget-modes.svg)
 
-<img src="docs/assets/widget-modes.svg" alt="Widget modes: heatmap, sparkline, counter, goal ring, 30-day heatmap" width="100%" />
+![Drawing of the four tabs of the app: preview, personalisation, notifications and account](docs/assets/app-screens.svg)
 
-#### Settings app
-
-<img src="docs/assets/app-screens.svg" alt="Four app screens: preview, personalisation, notifications, account" width="100%" />
-
-> The screenshots are vector (SVG) reconstructions of the real UI - built from the same colour tokens as the production code, so the README renders sharply on every screen and in every theme.
+*These are drawings, not screenshots, and they show the first version. Today the heatmap has seven rows, like the one on GitHub, and there are more settings than in the picture.*
 
 ## Features
 
-| | |
-|---|---|
-| 🔥 **Heatmap + streak** | Up to 52 weeks of activity (as many as fit, or a fixed number), a day counter, a GitHub-style streak corner |
-| 📈 **Sparkline** | A trend curve of the last few days instead of a grid of squares |
-| 🔢 **Counter** | A big number + week-over-week delta |
-| 🎯 **Goal ring** | Visual progress towards the daily commit goal |
-| 🗓️ **30-day heatmap** | A compact view of the whole month's rhythm |
-| 🎨 **Colours** | GitHub green, mono, your own HEX colour, or Material You colours from the wallpaper (Android 12+) |
-| 📐 **Two widgets** | A 2×1 widget and a vertical 1×2 one, both resizable |
-| 🔐 **Real data** | GitHub GraphQL (`contributionsCollection`), token encrypted in the Android Keystore |
-| 🔔 **Notifications** | Weekly summary, streak-at-risk alert, goal-reached alert |
-| ⬇️ **In-app updates** | Lists every change since the installed version, then downloads, verifies and installs the new one ([`CHANGELOG.md`](CHANGELOG.md)) |
-| ⏱️ **Auto-refresh** | WorkManager in the background - every 15 min / 1 h / 6 h |
-
-## Tech stack
-
-**Android (`android/`)**
-Kotlin · Jetpack Compose (Material 3) · Jetpack Glance (App Widgets) ·
-DataStore · WorkManager · Retrofit + kotlinx.serialization · GitHub GraphQL API ·
-androidx.security-crypto
-
-**Web mockup (`src/`)**
-TanStack Start · React · TypeScript · Tailwind CSS · shadcn/ui
+- **Contribution graph like on GitHub.** Up to 52 weeks, as many as fit or a fixed number, with today's count, the streak and the change from the previous 7 days.
+- **Five modes.** Heatmap with a number, a line chart of 7, 14 or 30 days, one big number, a ring that fills up to your daily goal, and a heatmap of the last 30 days.
+- **Two widgets in any size.** A horizontal 2×1 and a vertical 1×2. Both can be resized, and the horizontal one goes down to a single cell.
+- **Your colours.** GitHub green, mono, any colour given in HEX, or colours from the wallpaper (Material You, Android 12 and newer). The background can be transparent, and the minimal style hides all labels.
+- **Numbers you can check.** The card **Skąd te liczby?** (Where do these numbers come from?) lists the dates behind each of them. The trend is a difference or a percentage, as you choose.
+- **Notifications.** A summary of the week on the day and at the time you set, a warning at 20:00 when a streak is about to break, the daily goal reached, a record day, and streaks such as 7 or 30 days.
+- **Refresh in the background.** Every 15 minutes, every hour or every 6 hours. A tap on the widget opens the app or your GitHub profile, or refreshes the data.
+- **Updates from inside the app.** With the full list of changes, including those of skipped versions.
 
 ## Getting started
 
-Download the APK from [Releases](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest), or run it from source.
+### Install
 
-### Web mockup
+1. On a phone with Android 8 or newer, download the APK from the [latest release](https://github.com/pi0trdotsys/Commit-Pulse/releases/latest) and open it. The first time, Android asks you to allow installing it.
+2. On GitHub, create a [personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:user&description=Commit%20Pulse) with only the `read:user` scope.
+3. In the app open the **Konto** (Account) tab, paste the token and tap **Połącz z GitHub** (Connect to GitHub).
+4. Add the Commit Pulse widget to the home screen. Choose its mode in the **Podgląd** (Preview) tab, and the colours, goal and refreshing in **Personalizacja** (Personalisation).
 
-```sh
-npm install
-npm run dev
-```
+### Update
 
-### Android app
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the **Konto** tab.
 
-```sh
-cd android
+This works from version 1.4.0 on. Install the newest APK over an older version once; the settings stay. Only versions 1.0 and 1.1 have to be uninstalled first, because they have a different signature.
+
+### Build from source
+
+You need JDK 17 or newer and the Android SDK (platform 36).
+
+```bash
+git clone https://github.com/pi0trdotsys/Commit-Pulse.git
+cd Commit-Pulse/android
 ./gradlew assembleDebug
 ```
 
-The APK ends up in `android/app/build/outputs/apk/debug/app-debug.apk`. To sign in on the **Account** tab you need a GitHub Personal Access Token (classic) with the `read:user` scope - the token is encrypted locally and never leaves the device except in calls to `api.github.com`.
+The APK is written to `android/app/build/outputs/apk/debug/`.
+
+## How it works
+
+![Diagram, labelled in Polish: GitHub GraphQL sends data to the Kotlin app, which feeds the widget and the settings app; the web mockup is the source of the design](docs/assets/architecture.svg)
+
+The app asks the GitHub GraphQL API for your contribution calendar of the last year, saves it on the phone and draws the widget from it.
+
+- **Contributions** are commits, pull requests, issues and reviews together, just like the green squares on your profile. Private repositories count only if you have turned on private contributions in your GitHub profile.
+- **Trend** is the sum of the last 7 days, including today, minus the sum of the 7 days before. The window moves every day, so it does not start from zero on Monday.
+- **Streak** is the number of days in a row with at least one contribution. An empty today does not break it until the day is over.
+- **Colour of a square** depends on the busiest day you can see in the graph.
+
+## Privacy
+
+- There is no server of the project, no ads and no analytics. The app talks only to GitHub.
+- The token is encrypted with a key from the Android Keystore and is sent only to `api.github.com`. Signing out removes it from the phone.
+- From GitHub the app reads your login, the address of your profile picture and the number of contributions on each day. It does not read code or names of repositories.
+- The settings and the downloaded numbers stay on the phone. Android's own backup may include them.
+- When you open the app, it also asks GitHub about new versions, and it downloads one when you agree. Like every website, GitHub sees your IP address.
+
+## Tech stack
+
+- **App:** Kotlin, Jetpack Compose with Material 3, Glance for the widget, WorkManager for refreshing and notifications.
+- **Data:** GitHub GraphQL API through Retrofit and kotlinx.serialization, DataStore for settings, AndroidX Security Crypto for the token.
+- **Web mockup:** TypeScript, React, TanStack Start, Tailwind CSS, shadcn/ui.
+
+## Development
+
+The same checks run in CI:
+
+```bash
+cd android && ./gradlew testDebugUnitTest assembleDebug   # app
+bun install && bun run lint && bun run build              # mockup, in the main folder
+```
+
+`bun run dev` starts the mockup in a browser.
+
+| Path | What is inside |
+|---|---|
+| `android/app/src/main/kotlin/com/commitpulse/app/widget/` | Both widgets and their five modes |
+| `…/data/` | Statistics and widget layout, without Android code |
+| `…/github/` | GraphQL client and token storage |
+| `…/settings/` | Settings of the widget (DataStore) |
+| `…/work/` | Refreshing and notifications (WorkManager) |
+| `…/ui/` | Screens of the app: preview, personalisation, notifications, account |
+| `…/update/` | Updates from inside the app |
+| `src/` | Web mockup: widget, phone frame, notification and a generator of made-up data |
+| `docs/assets/` | Drawings used in this file |
 
 ## Project status
 
-Active.
+Active. Known limits:
+
+- The interface is only in Polish.
+- GitHub gives one number for each day, without a split into commits, pull requests and reviews. The switches under **Źródła aktywności** (Activity sources) in the **Konto** tab do not change anything yet.
+- You sign in only with a token. Signing in with a GitHub button would need a server of its own.
+- All widgets share the same settings.
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
-
-## Architecture
-
-<img src="docs/assets/architecture.svg" alt="Data flow: GitHub GraphQL → Kotlin repositories → Glance widget and Compose app" width="100%" />
-
-## Repository structure
-
-```text
-.
-├── src/                  # web mockup (TanStack Start + React)
-│   ├── components/widget/ # WidgetPreview, PhoneFrame, NotificationMock
-│   └── lib/               # data generator, settings tokens
-├── android/              # native Kotlin app
-│   └── app/src/main/kotlin/com/commitpulse/app/
-│       ├── widget/        # Glance AppWidget (5 modes)
-│       ├── github/        # GraphQL client + secure token storage
-│       ├── settings/      # DataStore with widget settings
-│       ├── work/          # WorkManager: refresh and notifications
-│       └── ui/            # Compose screens (preview, personalisation, notifications, account)
-└── docs/assets/          # SVG illustrations used in this README
-```
-
-## Known limitations
-
-- GitHub GraphQL returns the total number of contributions (commits + PRs + reviews + issues) broken down by day - with no split per type, so the "Pull requests" / "Reviews" switches on the Account tab are visual only for now.
-- Sign-in works through a Personal Access Token; the OAuth button from the mockup is not wired up (it would need a backend of its own to exchange the client secret).
-- Widget settings are global for the whole app - there is no separate configuration per widget instance, as in the original mockup.
-
----
-
-<div align="center">
-<sub>Built for those who would rather glance at the home screen than open yet another browser tab.</sub>
-</div>
+[MIT](LICENSE).
