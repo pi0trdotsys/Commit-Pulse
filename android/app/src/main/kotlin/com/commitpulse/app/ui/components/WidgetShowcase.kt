@@ -3,6 +3,7 @@ package com.commitpulse.app.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.commitpulse.app.data.DayCommit
@@ -30,10 +32,16 @@ val WIDGET_2X1 = 150.dp to 80.dp
 
 private val wallpaper = Brush.linearGradient(listOf(WidgetColors.bgGradientTop, WidgetColors.bgGradientDark2))
 
-/** Widget na żywo w dwóch rozmiarach, na tle imitującym tapetę. */
+private val SHOWCASE_GAP = 20.dp
+private val SHOWCASE_WIDTH = WIDGET_1X1.first + WIDGET_1X2.first + WIDGET_2X1.first + SHOWCASE_GAP * 2
+
+/**
+ * Widget na żywo w trzech rozmiarach, na tle imitującym tapetę. Na ekranach węższych niż 384 dp wszystkie
+ * trzy maleją tak samo. Bez tego ostatni dostawał resztę szerokości i ucinał najnowsze tygodnie.
+ */
 @Composable
 fun WidgetShowcase(settings: WidgetSettings, history: List<DayCommit>) {
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
@@ -41,10 +49,11 @@ fun WidgetShowcase(settings: WidgetSettings, history: List<DayCommit>) {
             .padding(16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Top) {
-            Captioned("1×1") { LiveWidgetPreview(settings, history, WIDGET_1X1.first, WIDGET_1X1.second) }
-            Captioned("1×2") { LiveWidgetPreview(settings, history, WIDGET_1X2.first, WIDGET_1X2.second) }
-            Captioned("2×1") { LiveWidgetPreview(settings, history, WIDGET_2X1.first, WIDGET_2X1.second) }
+        val scale = (maxWidth / SHOWCASE_WIDTH).coerceAtMost(1f)
+        Row(horizontalArrangement = Arrangement.spacedBy(SHOWCASE_GAP * scale), verticalAlignment = Alignment.Top) {
+            Captioned("1×1") { ScaledWidget(settings, history, WIDGET_1X1, scale) }
+            Captioned("1×2") { ScaledWidget(settings, history, WIDGET_1X2, scale) }
+            Captioned("2×1") { ScaledWidget(settings, history, WIDGET_2X1, scale) }
         }
     }
 }
@@ -57,17 +66,23 @@ private fun Captioned(caption: String, content: @Composable () -> Unit) {
     }
 }
 
-/** Pomniejszona miniatura widgetu 2×1 (renderowana w pełnym rozmiarze i skalowana, żeby układ był prawdziwy). */
+/** Miniatura widgetu 2×1. */
 @Composable
 fun WidgetThumbnail(settings: WidgetSettings, history: List<DayCommit>, scale: Float = 0.5f) {
-    val (w, h) = WIDGET_2X1
-    Box(
-        modifier = Modifier
-            .size(w * scale, h * scale)
-            .clip(RoundedCornerShape(10.dp))
-            .background(wallpaper),
-        contentAlignment = Alignment.Center,
-    ) {
+    ScaledWidget(settings, history, WIDGET_2X1, scale, Modifier.clip(RoundedCornerShape(10.dp)).background(wallpaper))
+}
+
+/** Widget narysowany w pełnym rozmiarze i dopiero potem pomniejszony, żeby układ był prawdziwy. */
+@Composable
+private fun ScaledWidget(
+    settings: WidgetSettings,
+    history: List<DayCommit>,
+    size: Pair<Dp, Dp>,
+    scale: Float,
+    modifier: Modifier = Modifier,
+) {
+    val (w, h) = size
+    Box(modifier = modifier.size(w * scale, h * scale), contentAlignment = Alignment.Center) {
         LiveWidgetPreview(
             settings, history, w, h,
             modifier = Modifier.requiredSize(w, h).graphicsLayer { scaleX = scale; scaleY = scale },
