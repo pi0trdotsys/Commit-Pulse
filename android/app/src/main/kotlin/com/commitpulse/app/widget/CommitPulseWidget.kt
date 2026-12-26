@@ -7,11 +7,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
@@ -31,17 +28,11 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
-import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
-import androidx.glance.layout.width
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.commitpulse.app.commitPulseApp
 import com.commitpulse.app.data.AppLanguage
@@ -61,13 +52,10 @@ import com.commitpulse.app.data.chooseHeaderLayout
 import com.commitpulse.app.data.commitsWord
 import com.commitpulse.app.data.computeGridLayout
 import com.commitpulse.app.data.days
-import com.commitpulse.app.data.estimateTextWidthDp
 import com.commitpulse.app.data.lastN
-import com.commitpulse.app.data.lineHeightDp
 import com.commitpulse.app.data.summarize
 import com.commitpulse.app.data.tr
 import com.commitpulse.app.ui.MainActivity
-import com.commitpulse.app.ui.theme.WidgetColors
 import com.commitpulse.app.ui.theme.WidgetTheme
 import com.commitpulse.app.ui.theme.widgetTheme
 import kotlinx.coroutines.flow.first
@@ -75,7 +63,6 @@ import java.time.LocalDate
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 
 private const val LABEL_SP = 8f
 private const val DELTA_SP = 9f
@@ -83,9 +70,15 @@ private const val BADGE_SP = 9f
 private const val ROW_GAP_DP = 2f
 private const val SECTION_GAP_DP = 4f
 
-private val LocalWidgetTheme = staticCompositionLocalOf {
-    WidgetTheme(WidgetColors.fg, WidgetColors.muted, WidgetColors.surface, WidgetColors.deep, WidgetColors.trendUp, emptyList(), WidgetColors.trendDown)
-}
+/** Mniejszej dzisiejszej liczby nie pokazujemy obok podpisu ani zmiany: wtedy lepiej z czegoś zrezygnować. */
+private const val MIN_COUNT_SP = 14f
+
+/** Nagłówek jest nad siatką, gdy według szacunku zostaje jej 24 dp. Dokładnie zmierzona może być odrobinę niższa. */
+private const val MIN_GRID_DP = 24f
+private const val MIN_EXACT_GRID_DP = 22f
+private const val MIN_CHART_DP = 12f
+private const val MIN_CHART_WIDTH_DP = 40f
+private const val MAX_RING_DP = 72f
 
 class CommitPulseWidget : GlanceAppWidget() {
 
@@ -109,29 +102,12 @@ class CommitPulseWidget : GlanceAppWidget() {
     }
 }
 
-/**
- * Wymiary obszaru treści + skala czcionki systemowej. Wszystkie decyzje o układzie (ile linii
- * nagłówka, orientacja siatki, rozmiar liczb) zapadają na podstawie tych liczb, żeby przy
- * żadnym rozmiarze widgetu ani ustawieniu czcionki tekst się nie zawijał i nic nie było ucinane.
- */
-private class Metrics(widgetWidth: Dp, widgetHeight: Dp, val fontScale: Float, val density: Float) {
-    val padding: Dp = if (widgetWidth < 80.dp || widgetHeight < 80.dp) 6.dp else 10.dp
-    val width: Float = (widgetWidth - padding * 2).value.coerceAtLeast(1f)
-    val height: Float = (widgetHeight - padding * 2).value.coerceAtLeast(1f)
-
-    fun textWidth(text: String, sp: Float): Float = estimateTextWidthDp(text, sp, fontScale)
-    fun lineHeight(sp: Float): Float = lineHeightDp(sp, fontScale)
-    fun toPx(dp: Float): Int = (dp * density).roundToInt()
-
-    /** Największa czcionka (sp), przy której [text] mieści się w [availableDp] szerokości. */
-    fun spToFit(text: String, availableDp: Float): Float = availableDp / estimateTextWidthDp(text, 1f, fontScale)
-}
-
 @Composable
 private fun rememberMetrics(): Metrics {
     val size = LocalSize.current
-    val resources = LocalContext.current.resources
-    return Metrics(size.width, size.height, resources.configuration.fontScale, resources.displayMetrics.density)
+    val context = LocalContext.current
+    val resources = context.resources
+    return Metrics(size.width, size.height, resources.configuration.fontScale, resources.displayMetrics.density, SystemTextRuler(context))
 }
 
 @Composable
@@ -164,384 +140,325 @@ internal fun CommitPulseWidgetContent(
 
     CompositionLocalProvider(LocalWidgetTheme provides theme) {
         Box(modifier = if (interactive) base.clickable(tapAction(settings.tapAction)) else base) {
-            when (settings.mode) {
-                WidgetMode.HEATMAP -> HeatmapMode(history, summary, settings, m)
-                WidgetMode.SPARKLINE -> SparklineMode(history.lastN(settings.range.days), summary, settings, m)
-                WidgetMode.COUNTER -> CounterMode(summary, settings, m)
-                WidgetMode.GOAL -> GoalMode(summary, settings, m)
-                WidgetMode.HEATMAP_30 -> Heatmap30Mode(history, summary, settings, m)
-            }
+            m.content(history, summary, settings).draw()
         }
     }
 }
 
+/** Treść wybranego trybu. Zawsze mieści się w [Metrics.width] x [Metrics.height]. */
+internal fun Metrics.content(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings): Part = when (settings.mode) {
+    WidgetMode.HEATMAP -> heatmap(history, s, settings)
+    WidgetMode.SPARKLINE -> sparkline(history.lastN(settings.range.days), s, settings)
+    WidgetMode.COUNTER -> counter(s, settings)
+    WidgetMode.GOAL -> goal(s, settings)
+    WidgetMode.HEATMAP_30 -> heatmap30(history, s, settings)
+}
+
 // --- Wspólne elementy ---
-
-private fun textStyle(sp: Float, color: Color, bold: Boolean = false) = TextStyle(
-    fontSize = sp.sp,
-    fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-    color = ColorProvider(color),
-)
-
-@Composable
-private fun OneLine(text: String, sp: Float, color: Color, bold: Boolean = false) {
-    Text(text = text, style = textStyle(sp, color, bold), maxLines = 1)
-}
-
-/** Dwie warstwy Boxa wyrównane do lewej/prawej — zastępstwo braku Arrangement.SpaceBetween w Glance. */
-@Composable
-private fun SpaceBetweenRow(start: @Composable () -> Unit, end: @Composable () -> Unit) {
-    Box(modifier = GlanceModifier.fillMaxWidth()) {
-        Box(modifier = GlanceModifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) { start() }
-        Box(modifier = GlanceModifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { end() }
-    }
-}
 
 private val todayLabel: String get() = tr("dziś", "today")
 
-private fun Metrics.todayCountWidth(today: Int, sp: Float) = textWidth("$today", sp) + 3f + textWidth(todayLabel, LABEL_SP)
-
-@Composable
-private fun TodayCount(today: Int, sp: Float) {
-    val theme = LocalWidgetTheme.current
-    Row(verticalAlignment = Alignment.Vertical.Bottom) {
-        OneLine("$today", sp, theme.fg, bold = true)
-        Spacer(modifier = GlanceModifier.width(3.dp))
-        OneLine(todayLabel, LABEL_SP, theme.muted)
-    }
+/**
+ * Dzisiejsza liczba, w razie potrzeby mniejsza niż [sp], z podpisem „dziś”. Podpis znika, gdy przez niego liczba
+ * byłaby nieczytelna; null, gdy i to nie pomaga.
+ */
+private fun Metrics.todayCount(
+    count: Int,
+    sp: Float,
+    maxWidth: Float = width,
+    maxHeight: Float = height,
+    withLabel: Boolean = true,
+): Part? {
+    fun number(maxWidth: Float) = spToFit("$count", sp, maxWidth, maxHeight)
+        .takeIf { it >= min(sp, MIN_COUNT_SP) }
+        ?.let { fitting -> text("$count", fitting, bold = true) { it.fg } }
+    if (!withLabel) return number(maxWidth)
+    val label = text(todayLabel, LABEL_SP) { it.muted }
+    return number(maxWidth - 3f - label.width)?.let { rowOf(it, label, gap = 3f, align = Alignment.Vertical.Bottom) }
+        ?: number(maxWidth)
 }
 
-private fun streakBadgeWidth(m: Metrics, streak: Int) = m.textWidth("🔥", LABEL_SP) + 2f + m.textWidth("${streak}d", BADGE_SP) + 12f
-
-@Composable
-private fun StreakBadge(streak: Int) {
-    val accent = LocalWidgetTheme.current.accent
-    Row(
-        modifier = GlanceModifier
-            .background(ColorProvider(accent.copy(alpha = 0.18f)))
-            .cornerRadius(20.dp)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.Vertical.CenterVertically,
-    ) {
-        OneLine("🔥", LABEL_SP, accent)
-        Spacer(modifier = GlanceModifier.width(2.dp))
-        OneLine("${streak}d", BADGE_SP, accent, bold = true)
+private fun Metrics.streakBadge(streak: Int, scale: Float = 1f): Part {
+    val content = rowOf(
+        text("🔥", LABEL_SP * scale) { it.accent },
+        text("${streak}d", BADGE_SP * scale, bold = true) { it.accent },
+        gap = 2f,
+    )
+    return content.framed(extraWidth = 12f, extraHeight = 4f) { badge ->
+        Box(
+            modifier = GlanceModifier
+                .background(ColorProvider(LocalWidgetTheme.current.accent.copy(alpha = 0.18f)))
+                .cornerRadius(20.dp)
+                .padding(horizontal = 6.dp, vertical = 2.dp),
+        ) { badge() }
     }
-}
-
-private val trendSuffix: String get() = tr("vs poprz. 7 dni", "vs prev. 7 days")
-
-private fun trendWidth(m: Metrics, trend: Trend, format: TrendFormat, withSuffix: Boolean): Float {
-    val base = m.textWidth("▲", LABEL_SP) + 2f + m.textWidth(trend.label(format), DELTA_SP)
-    return if (withSuffix) base + 3f + m.textWidth(trendSuffix, LABEL_SP) else base
 }
 
 /** Zmiana ostatnich 7 dni względem 7 dni wcześniej (wyjaśnienie w aplikacji, zakładka Podgląd). */
-@Composable
-private fun TrendRow(trend: Trend, format: TrendFormat, withSuffix: Boolean = false) {
-    val theme = LocalWidgetTheme.current
-    val color = when (trend.direction) {
-        TrendDirection.UP -> theme.accent
-        TrendDirection.DOWN -> theme.down
-        TrendDirection.FLAT -> theme.muted
+private fun Metrics.trendRow(trend: Trend, format: TrendFormat, withSuffix: Boolean = false, scale: Float = 1f): Part {
+    val color: (WidgetTheme) -> Color = when (trend.direction) {
+        TrendDirection.UP -> { theme -> theme.accent }
+        TrendDirection.DOWN -> { theme -> theme.down }
+        TrendDirection.FLAT -> { theme -> theme.muted }
     }
     val arrow = when (trend.direction) {
         TrendDirection.UP -> "▲"
         TrendDirection.DOWN -> "▼"
         TrendDirection.FLAT -> "▬"
     }
-    Row(verticalAlignment = Alignment.Vertical.CenterVertically) {
-        OneLine(arrow, LABEL_SP, color)
-        Spacer(modifier = GlanceModifier.width(2.dp))
-        OneLine(trend.label(format), DELTA_SP, color, bold = true)
-        if (withSuffix) {
-            Spacer(modifier = GlanceModifier.width(3.dp))
-            OneLine(trendSuffix, LABEL_SP, theme.muted)
-        }
-    }
+    val change = rowOf(
+        text(arrow, LABEL_SP * scale, color = color),
+        text(trend.label(format), DELTA_SP * scale, bold = true, color = color),
+        gap = 2f,
+    )
+    if (!withSuffix) return change
+    return rowOf(change, text(tr("vs poprz. 7 dni", "vs prev. 7 days"), LABEL_SP * scale) { it.muted }, gap = 3f)
 }
 
 /** Siatka kontrybucji narysowana jako bitmapa w dokładnie takim rozmiarze, jaki się mieści. */
-@Composable
-private fun ContributionGridImage(
+private fun Metrics.contributionGrid(
     history: List<DayCommit>,
     today: LocalDate,
-    m: Metrics,
-    widthDp: Float,
     heightDp: Float,
     maxDays: Int,
     fitAllDays: Boolean,
     fixedWeeks: Int = 0,
-) {
-    val layout = computeGridLayout(widthDp, heightDp, maxDays, today, fitAllDays, fixedWeeks)
-    val cells = buildGridCells(today, layout, earliest = history.firstOrNull()?.date)
-    val counts = history.asDateMap()
-    // Intensywność względem widocznego okresu, nie całej pobranej historii.
-    val visibleMax = cells.flatten().maxOfOrNull { date -> date?.let { counts[it] } ?: 0 } ?: 0
-
-    val gapPx = max(1, m.toPx(layout.gapDp))
-    val availableW = floor(widthDp * m.density).toInt()
-    val availableH = floor(heightDp * m.density).toInt()
+): Part {
+    val layout = computeGridLayout(width, heightDp, maxDays, today, fitAllDays, fixedWeeks)
+    val gapPx = max(1, toPx(layout.gapDp))
+    val availableW = floor(width * density).toInt()
+    val availableH = floor(heightDp * density).toInt()
     val cellFitW = (availableW - (layout.columns - 1) * gapPx) / layout.columns
     val cellFitH = (availableH - (layout.rows - 1) * gapPx) / layout.rows
-    val cellPx = min(m.toPx(layout.cellDp), min(cellFitW, cellFitH)).coerceAtLeast(2)
+    val cellPx = min(toPx(layout.cellDp), min(cellFitW, cellFitH)).coerceAtLeast(2)
+    val gridWidth = (layout.columns * cellPx + (layout.columns - 1) * gapPx) / density
+    val gridHeight = (layout.rows * cellPx + (layout.rows - 1) * gapPx) / density
 
-    val bitmap = WidgetGraphics.contributionGrid(cells, counts, visibleMax, LocalWidgetTheme.current.heat, cellPx, gapPx)
-    Image(
-        provider = ImageProvider(bitmap),
-        contentDescription = null,
-        contentScale = ContentScale.Fit,
-        modifier = GlanceModifier.size((bitmap.width / m.density).dp, (bitmap.height / m.density).dp),
-    )
-}
-
-// --- Tryby ---
-
-private class StatsHeaderSpec(val layout: HeaderLayout, val countSp: Float, val heightDp: Float)
-
-private fun statsHeaderSpec(m: Metrics, s: CommitSummary, format: TrendFormat): StatsHeaderSpec {
-    val countSp = if (m.width >= 220f) 20f else 16f
-    val layout = chooseHeaderLayout(
-        widthDp = m.width,
-        countWidthDp = m.todayCountWidth(s.todayCount, countSp),
-        deltaWidthDp = trendWidth(m, s.trend, format, withSuffix = false),
-        streakWidthDp = streakBadgeWidth(m, s.streak),
-    )
-    val count = m.lineHeight(countSp)
-    val delta = m.lineHeight(DELTA_SP)
-    val badge = m.lineHeight(BADGE_SP) + 4f
-    val height = when (layout) {
-        HeaderLayout.ONE_ROW -> max(count, badge)
-        HeaderLayout.TWO_ROWS -> max(count, badge) + ROW_GAP_DP + delta
-        HeaderLayout.THREE_ROWS -> count + ROW_GAP_DP + delta + ROW_GAP_DP + badge
-    }
-    return StatsHeaderSpec(layout, countSp, height)
-}
-
-@Composable
-private fun StatsHeader(spec: StatsHeaderSpec, s: CommitSummary, format: TrendFormat) {
-    when (spec.layout) {
-        HeaderLayout.ONE_ROW -> SpaceBetweenRow(
-            start = {
-                Row(verticalAlignment = Alignment.Vertical.CenterVertically) {
-                    TodayCount(s.todayCount, spec.countSp)
-                    Spacer(modifier = GlanceModifier.width(8.dp))
-                    TrendRow(s.trend, format)
-                }
-            },
-            end = { StreakBadge(s.streak) },
-        )
-        HeaderLayout.TWO_ROWS -> Column {
-            SpaceBetweenRow(start = { TodayCount(s.todayCount, spec.countSp) }, end = { StreakBadge(s.streak) })
-            Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-            TrendRow(s.trend, format)
-        }
-        HeaderLayout.THREE_ROWS -> Column {
-            TodayCount(s.todayCount, spec.countSp)
-            Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-            TrendRow(s.trend, format)
-            Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-            StreakBadge(s.streak)
-        }
-    }
-}
-
-@Composable
-private fun HeatmapMode(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings, m: Metrics) {
-    val header = statsHeaderSpec(m, s, settings.trendFormat)
-    // Minimalistycznie albo w bardzo niskim widgecie: sama siatka, bez nagłówka.
-    val showHeader = !settings.minimal && m.height - header.heightDp - SECTION_GAP_DP >= 24f
-    val gridHeight = if (showHeader) m.height - header.heightDp - SECTION_GAP_DP else m.height
-
-    Column(
-        modifier = GlanceModifier.fillMaxSize(),
-        verticalAlignment = Alignment.Vertical.CenterVertically,
-        horizontalAlignment = if (showHeader) Alignment.Horizontal.Start else Alignment.Horizontal.CenterHorizontally,
-    ) {
-        if (showHeader) {
-            StatsHeader(header, s, settings.trendFormat)
-            Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
-        }
-        ContributionGridImage(
-            history, s.today, m, m.width, gridHeight,
-            maxDays = history.size.coerceAtLeast(7), fitAllDays = false, fixedWeeks = settings.gridWeeks,
-        )
-    }
-}
-
-@Composable
-private fun Heatmap30Mode(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings, m: Metrics) {
-    val theme = LocalWidgetTheme.current
-    val title = tr("30 DNI", "30 DAYS")
-    val format = settings.trendFormat
-    val oneRow = m.textWidth(title, LABEL_SP) + 8f + trendWidth(m, s.trend, format, withSuffix = false) <= m.width
-    val headerHeight = if (oneRow) m.lineHeight(DELTA_SP) else m.lineHeight(LABEL_SP) + ROW_GAP_DP + m.lineHeight(DELTA_SP)
-    val showHeader = !settings.minimal && m.height - headerHeight - SECTION_GAP_DP >= 24f
-    val gridHeight = if (showHeader) m.height - headerHeight - SECTION_GAP_DP else m.height
-
-    Column(
-        modifier = GlanceModifier.fillMaxSize(),
-        verticalAlignment = Alignment.Vertical.CenterVertically,
-        horizontalAlignment = if (showHeader) Alignment.Horizontal.Start else Alignment.Horizontal.CenterHorizontally,
-    ) {
-        if (showHeader) {
-            if (oneRow) {
-                SpaceBetweenRow(
-                    start = { OneLine(title, LABEL_SP, theme.muted) },
-                    end = { TrendRow(s.trend, format) },
-                )
-            } else {
-                Column {
-                    OneLine(title, LABEL_SP, theme.muted)
-                    Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-                    TrendRow(s.trend, format)
-                }
-            }
-            Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
-        }
-        // Pełna historia jako źródło liczników: siatka domyka pełne tygodnie prawdziwymi danymi,
-        // zamiast poszarpanej pierwszej kolumny ucinanej dokładnie na 30. dniu.
-        ContributionGridImage(history, s.today, m, m.width, gridHeight, maxDays = 30, fitAllDays = true)
-    }
-}
-
-@Composable
-private fun SparklineMode(rangeHistory: List<DayCommit>, s: CommitSummary, settings: WidgetSettings, m: Metrics) {
-    val theme = LocalWidgetTheme.current
-    val format = settings.trendFormat
-    val countCap = if (m.width >= 220f || m.height >= 140f) 28f else 22f
-    val countSp = min(countCap, m.spToFit("${s.todayCount}", m.width * 0.6f))
-    val countWidth = m.todayCountWidth(s.todayCount, countSp)
-    val oneRow = settings.minimal || countWidth + 8f + trendWidth(m, s.trend, format, withSuffix = false) <= m.width
-    val headerHeight = if (oneRow) m.lineHeight(countSp) else m.lineHeight(countSp) + ROW_GAP_DP + m.lineHeight(DELTA_SP)
-    // Wykres nie wyższy niż ~0,7 szerokości — w wąskim, wysokim widgecie krzywa rozciągnięta
-    // na całą wysokość robi się nieczytelnie szpiczasta.
-    val chartHeight = min(m.height - headerHeight - SECTION_GAP_DP, max(m.width * 0.7f, 28f)).coerceAtLeast(12f)
-    val bitmap = WidgetGraphics.sparkline(rangeHistory, theme.accent, m.toPx(m.width), m.toPx(chartHeight), m.density)
-
-    Column(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) {
-        when {
-            settings.minimal -> OneLine("${s.todayCount}", countSp, theme.fg, bold = true)
-            oneRow -> SpaceBetweenRow(start = { TodayCount(s.todayCount, countSp) }, end = { TrendRow(s.trend, format) })
-            else -> Column {
-                TodayCount(s.todayCount, countSp)
-                Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-                TrendRow(s.trend, format)
-            }
-        }
-        Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
+    return picture(gridWidth, gridHeight) {
+        val cells = buildGridCells(today, layout, earliest = history.firstOrNull()?.date)
+        val counts = history.asDateMap()
+        // Intensywność względem widocznego okresu, nie całej pobranej historii.
+        val visibleMax = cells.flatten().maxOfOrNull { date -> date?.let { counts[it] } ?: 0 } ?: 0
+        val bitmap = WidgetGraphics.contributionGrid(cells, counts, visibleMax, LocalWidgetTheme.current.heat, cellPx, gapPx)
         Image(
             provider = ImageProvider(bitmap),
             contentDescription = null,
             contentScale = ContentScale.Fit,
-            modifier = GlanceModifier.size(m.width.dp, chartHeight.dp),
+            modifier = GlanceModifier.size(gridWidth.dp, gridHeight.dp),
         )
     }
 }
 
-@Composable
-private fun CounterMode(s: CommitSummary, settings: WidgetSettings, m: Metrics) {
-    val theme = LocalWidgetTheme.current
-    val number = s.todayCount.toString()
-    val format = settings.trendFormat
-
-    if (settings.minimal) {
-        val sp = min(min(64f, m.spToFit(number, m.width * 0.9f)), m.height / (1.3f * m.fontScale))
-        Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            OneLine(number, sp, theme.fg, bold = true)
-        }
-        return
-    }
-
-    val withSuffix = trendWidth(m, s.trend, format, withSuffix = true) <= m.width
-    val commits = commitsWord(s.todayCount)
-    val today = tr("dzisiaj", "today")
-    val labelWidth = m.textWidth(commits, LABEL_SP)
-    val labels = 2 * m.lineHeight(LABEL_SP)
-    val footer = m.lineHeight(DELTA_SP) + SECTION_GAP_DP
-
-    // Etykieta obok liczby, jeśli liczba zostaje czytelna (≥ 24sp); w przeciwnym razie pod nią.
-    val sideBySp = min(44f, m.spToFit(number, m.width - 6f - labelWidth))
-    val sideBySide = sideBySp >= 24f
-    val maxByHeight = (m.height - footer - if (sideBySide) 0f else labels) / (1.3f * m.fontScale)
-    val numberSp = if (sideBySide) {
-        min(sideBySp, maxByHeight)
-    } else {
-        min(min(44f, m.spToFit(number, m.width)), maxByHeight)
-    }.coerceAtLeast(12f)
-
-    Column(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) {
-        if (sideBySide) {
-            Row(verticalAlignment = Alignment.Vertical.Bottom) {
-                OneLine(number, numberSp, theme.fg, bold = true)
-                Spacer(modifier = GlanceModifier.width(6.dp))
-                Column {
-                    OneLine(commits, LABEL_SP, theme.muted)
-                    OneLine(today, LABEL_SP, theme.muted)
-                }
+/** Nagłówek nad siatką. W bardzo niskim widgecie sama siatka, bez nagłówka. */
+private fun Metrics.headerAndGrid(header: Part?, grid: (heightDp: Float) -> Part): Part {
+    val room = height - SECTION_GAP_DP
+    val shown = header?.takeIf { room - it.estimate.height >= MIN_GRID_DP && room - it.height >= MIN_EXACT_GRID_DP }
+    val used = if (shown == null) 0f else shown.height + SECTION_GAP_DP
+    val body = grid(height - used)
+    val size = Extent(max(shown?.width ?: 0f, body.width), used + body.height)
+    return Part(size, elements = shown?.elements.orEmpty() + body.elements) {
+        Column(
+            modifier = GlanceModifier.fillMaxSize(),
+            verticalAlignment = Alignment.Vertical.CenterVertically,
+            horizontalAlignment = if (shown != null) Alignment.Horizontal.Start else Alignment.Horizontal.CenterHorizontally,
+        ) {
+            if (shown != null) {
+                shown.draw()
+                Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
             }
-        } else {
-            OneLine(number, numberSp, theme.fg, bold = true)
-            OneLine(commits, LABEL_SP, theme.muted)
-            OneLine(today, LABEL_SP, theme.muted)
+            body.draw()
         }
-        Spacer(modifier = GlanceModifier.height(SECTION_GAP_DP.dp))
-        TrendRow(s.trend, format, withSuffix = withSuffix)
     }
 }
 
-@Composable
-private fun GoalMode(s: CommitSummary, settings: WidgetSettings, m: Metrics) {
-    val theme = LocalWidgetTheme.current
+/** Treść na środku widgetu. */
+private fun centered(part: Part) = part.framed { content ->
+    Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
+}
+
+/** Treść wyrównana do lewej i wyśrodkowana w pionie. */
+private fun startAligned(vararg parts: Part, gap: Float) = columnOf(*parts, gap = gap).framed { content ->
+    Column(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) { content() }
+}
+
+// --- Tryby ---
+
+private fun Metrics.statsHeader(s: CommitSummary, format: TrendFormat): Part? {
+    val count = todayCount(s.todayCount, if (width >= 220f) 20f else 16f) ?: return null
+    val trend = shrinkToWidth { trendRow(s.trend, format, scale = it) }
+    val badge = shrinkToWidth { streakBadge(s.streak, scale = it) }
+    val comfortable = chooseHeaderLayout(width, count.estimate.width, trend.estimate.width, badge.estimate.width)
+    return HeaderLayout.entries.drop(comfortable.ordinal).map { layout ->
+        when (layout) {
+            HeaderLayout.ONE_ROW -> spaceBetween(rowOf(count, trend, gap = 8f), badge)
+            HeaderLayout.TWO_ROWS -> columnOf(spaceBetween(count, badge), trend, gap = ROW_GAP_DP)
+            HeaderLayout.THREE_ROWS -> columnOf(count, trend, badge, gap = ROW_GAP_DP)
+        }
+    }.firstOrNull { it.width <= width }
+}
+
+private fun Metrics.heatmap(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings): Part =
+    headerAndGrid(if (settings.minimal) null else statsHeader(s, settings.trendFormat)) { gridHeight ->
+        contributionGrid(
+            history, s.today, gridHeight,
+            maxDays = history.size.coerceAtLeast(7), fitAllDays = false, fixedWeeks = settings.gridWeeks,
+        )
+    }
+
+private fun Metrics.heatmap30(history: List<DayCommit>, s: CommitSummary, settings: WidgetSettings): Part {
+    val title = shrinkToWidth { text(tr("30 DNI", "30 DAYS"), LABEL_SP * it) { theme -> theme.muted } }
+    val trend = shrinkToWidth { trendRow(s.trend, settings.trendFormat, scale = it) }
+    val oneRow = spaceBetween(title, trend)
+    val header = if (oneRow.roomyWidth <= width) oneRow else columnOf(title, trend, gap = ROW_GAP_DP)
+    // Pełna historia jako źródło liczników: siatka domyka pełne tygodnie prawdziwymi danymi,
+    // zamiast poszarpanej pierwszej kolumny ucinanej dokładnie na 30. dniu.
+    return headerAndGrid(if (settings.minimal) null else header) { gridHeight ->
+        contributionGrid(history, s.today, gridHeight, maxDays = 30, fitAllDays = true)
+    }
+}
+
+private fun Metrics.sparkline(rangeHistory: List<DayCommit>, s: CommitSummary, settings: WidgetSettings): Part {
+    val countSp = spToFit("${s.todayCount}", if (width >= 220f || height >= 140f) 28f else 22f, width * 0.6f)
+    val trend = shrinkToWidth { trendRow(s.trend, settings.trendFormat, scale = it) }
+    val room = height - SECTION_GAP_DP - MIN_CHART_DP
+    fun count(maxWidth: Float = width, maxHeight: Float = room) =
+        todayCount(s.todayCount, countSp, maxWidth, maxHeight, withLabel = !settings.minimal)
+
+    fun chart(chartWidth: Float, maxHeight: Float): Part {
+        // Wykres nie wyższy niż ~0,7 szerokości — w wąskim, wysokim widgecie krzywa rozciągnięta
+        // na całą wysokość robi się nieczytelnie szpiczasta.
+        val chartHeight = wholePx(min(maxHeight, max(chartWidth * 0.7f, 28f)))
+        return picture(chartWidth, chartHeight) {
+            val accent = LocalWidgetTheme.current.accent
+            val bitmap = WidgetGraphics.sparkline(rangeHistory, accent, toPx(chartWidth), toPx(chartHeight), density)
+            Image(
+                provider = ImageProvider(bitmap),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = GlanceModifier.size(chartWidth.dp, chartHeight.dp),
+            )
+        }
+    }
+
+    // Pierwszy nagłówek, pod którym zostaje miejsce na czytelny wykres: liczba i zmiana w jednym wierszu,
+    // w dwóch, w jednym z mniejszą liczbą, a na końcu sama liczba.
+    val header = if (settings.minimal) {
+        count()
+    } else {
+        count()?.let { spaceBetween(it, trend) }?.takeIf { it.roomyWidth <= width }
+            ?: count(maxHeight = room - ROW_GAP_DP - trend.height)?.let { columnOf(it, trend, gap = ROW_GAP_DP) }
+            ?: count(maxWidth = width - 8f - trend.width)?.let { spaceBetween(it, trend) }
+            ?: count()
+    }
+    if (header != null) return startAligned(header, chart(width, height - header.height - SECTION_GAP_DP), gap = SECTION_GAP_DP)
+
+    // Widget jest za niski na nagłówek, więc liczba stoi obok wykresu.
+    val beside = count(maxWidth = width - 8f - MIN_CHART_WIDTH_DP, maxHeight = height)
+        ?: return startAligned(chart(width, height), gap = 0f)
+    return startAligned(rowOf(beside, chart(width - 8f - beside.width, height), gap = 8f), gap = 0f)
+}
+
+private fun Metrics.counter(s: CommitSummary, settings: WidgetSettings): Part {
+    val number = s.todayCount.toString()
+    fun big(sp: Float) = text(number, sp, bold = true) { it.fg }
+    if (settings.minimal) return centered(big(spToFit(number, 64f, width * 0.9f, height)))
+
+    val change = shrinkToWidth { trendRow(s.trend, settings.trendFormat, scale = it) }
+    val trend = trendRow(s.trend, settings.trendFormat, withSuffix = true).takeIf { it.roomyWidth <= width } ?: change
+    fun label(text: String) = text(text, LABEL_SP) { it.muted }
+    val twoLines = columnOf(label(commitsWord(s.todayCount)), label(tr("dzisiaj", "today")), gap = 0f)
+    val oneLine = label(todayLabel)
+
+    /** Liczba tak duża, jak pozwala miejsce obok podpisu albo nad nim. Zwraca jej rozmiar w sp i cały układ. */
+    fun layout(label: Part?, beside: Boolean, footer: Part?): Pair<Float, Part>? {
+        val room = height - if (footer == null) 0f else footer.height + SECTION_GAP_DP
+        if (label != null && (label.width > width || label.height > room)) return null
+        val sp = when {
+            label == null -> spToFit(number, 44f, width, room)
+            beside -> spToFit(number, 44f, width - 6f - label.width, room)
+            else -> spToFit(number, 44f, width, room - label.height)
+        }
+        val head = when {
+            label == null -> big(sp)
+            beside -> rowOf(big(sp), label, gap = 6f, align = Alignment.Vertical.Bottom)
+            else -> columnOf(big(sp), label, gap = 0f)
+        }
+        return sp to if (footer == null) startAligned(head, gap = 0f) else startAligned(head, footer, gap = SECTION_GAP_DP)
+    }
+
+    /** Z podanych układów ten z największą liczbą, o ile ma ona co najmniej [least] sp. */
+    fun best(least: Float, vararg layouts: Pair<Float, Part>?): Part? =
+        layouts.filterNotNull().maxByOrNull { it.first }?.takeIf { it.first >= least }?.second
+
+    // Etykieta obok liczby, jeśli liczba zostaje czytelna (≥ 24sp); w przeciwnym razie pod nią.
+    val wide = estimatedSpToFit(number, width - 6f - twoLines.estimate.width) >= 24f
+    // Gdy miejsca jest mniej: najpierw krótszy podpis, potem bez podpisu, a na końcu bez zmiany.
+    return best(least = 16f, layout(twoLines, beside = wide, trend))
+        ?: best(
+            least = 12f,
+            layout(oneLine, beside = true, trend),
+            layout(oneLine, beside = false, trend),
+            layout(columnOf(oneLine, trend, gap = 0f), beside = true, footer = null),
+            layout(columnOf(oneLine, change, gap = 0f), beside = true, footer = null),
+        )
+        ?: best(least = 12f, layout(label = null, beside = false, trend))
+        ?: best(least = 12f, layout(oneLine, beside = true, footer = null))
+        ?: centered(big(spToFit(number, 44f, width, height)))
+}
+
+private fun Metrics.goal(s: CommitSummary, settings: WidgetSettings): Part {
     val goal = settings.goal
-    val format = settings.trendFormat
-
-    val goalText = tr("cel $goal/dzień", "goal $goal/day").takeIf { m.textWidth(it, 10f) <= m.width } ?: tr("cel $goal", "goal $goal")
-    val streakText = "🔥 ${tr("seria ${days(s.streak)}", "${s.streak}-day streak")}".takeIf { m.textWidth(it, LABEL_SP) <= m.width } ?: "🔥 ${days(s.streak)}"
-    val infoWidth = maxOf(m.textWidth(goalText, 10f), trendWidth(m, s.trend, format, withSuffix = false), m.textWidth(streakText, LABEL_SP))
-    val infoHeight = m.lineHeight(10f) + ROW_GAP_DP + m.lineHeight(DELTA_SP) + ROW_GAP_DP + m.lineHeight(LABEL_SP)
-
-    val rowRing = min(min(m.height, 72f), m.width - 8f - infoWidth)
-    val useRow = !settings.minimal && rowRing >= 36f
-    val ringDp = when {
-        settings.minimal -> min(min(m.width, m.height), 96f)
-        useRow -> rowRing
-        else -> min(min(m.width, 72f), m.height - infoHeight - 6f).coerceAtLeast(24f)
-    }
-    val ringBitmap = WidgetGraphics.goalRing(s.todayCount, goal, theme.accent, m.toPx(ringDp))
-    val ringNumberSp = min(ringDp * 0.34f / m.fontScale, m.spToFit("${s.todayCount}", ringDp * 0.6f))
-
-    val ring: @Composable () -> Unit = {
-        Box(modifier = GlanceModifier.size(ringDp.dp), contentAlignment = Alignment.Center) {
-            Image(provider = ImageProvider(ringBitmap), contentDescription = null, modifier = GlanceModifier.size(ringDp.dp))
-            OneLine("${s.todayCount}", ringNumberSp, theme.fg, bold = true)
+    fun ring(size: Float): Part {
+        val sp = min(size * 0.34f / fontScale, spToFit("${s.todayCount}", 44f, size * 0.6f))
+        val number = text("${s.todayCount}", sp, bold = true) { it.fg }
+        val circle = picture(size, size) {
+            val bitmap = WidgetGraphics.goalRing(s.todayCount, goal, LocalWidgetTheme.current.accent, toPx(size))
+            Image(provider = ImageProvider(bitmap), contentDescription = null, modifier = GlanceModifier.size(size.dp))
+        }
+        return Part(circle.size, elements = circle.elements + number.elements) {
+            Box(modifier = GlanceModifier.size(size.dp), contentAlignment = Alignment.Center) {
+                circle.draw()
+                number.draw()
+            }
         }
     }
-    val info: @Composable () -> Unit = {
-        Column(horizontalAlignment = if (useRow) Alignment.Horizontal.Start else Alignment.Horizontal.CenterHorizontally) {
-            OneLine(goalText, 10f, theme.fg, bold = true)
-            Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-            TrendRow(s.trend, format)
-            Spacer(modifier = GlanceModifier.height(ROW_GAP_DP.dp))
-            OneLine(streakText, LABEL_SP, theme.muted)
-        }
+    if (settings.minimal) return centered(ring(wholePx(min(min(width, height), 96f))))
+
+    val goalTexts = listOf(tr("cel $goal/dzień", "goal $goal/day"), tr("cel $goal", "goal $goal"))
+    val streakTexts = listOf(tr("seria ${days(s.streak)}", "${s.streak}-day streak"), days(s.streak), "${s.streak}d").map { "🔥 $it" }
+    fun goalLine(text: String, scale: Float = 1f) = text(text, 10f * scale, bold = true) { it.fg }
+    fun streakLine(text: String, scale: Float = 1f) = text(text, LABEL_SP * scale) { it.muted }
+
+    /** Najdłuższy napis, który mieści się w szerokości widgetu; w ostateczności najkrótszy mniejszą czcionką. */
+    fun longest(texts: List<String>, line: (String, Float) -> Part): Part =
+        line(texts.first(), 1f).takeIf { it.roomyWidth <= width }
+            ?: texts.drop(1).map { line(it, 1f) }.firstOrNull { it.width <= width }
+            ?: shrinkToWidth { line(texts.last(), it) }
+
+    val trend = shrinkToWidth { trendRow(s.trend, settings.trendFormat, scale = it) }
+    // Wiersze od najważniejszego: gdy brakuje miejsca, znikają od końca.
+    val lines = listOf(longest(goalTexts, ::goalLine), trend, longest(streakTexts, ::streakLine))
+    val shortLines = listOf(goalLine(goalTexts.last()), trend, streakLine(streakTexts[1]))
+
+    fun beside(rows: List<Part>, roomy: Boolean = false): Part? {
+        val info = columnOf(*rows.toTypedArray(), gap = ROW_GAP_DP)
+        val size = wholePx(min(min(height, MAX_RING_DP), width - 8f - if (roomy) info.roomyWidth else info.width))
+        if (size < min(36f, wholePx(height)) || info.height > height) return null
+        return startAligned(rowOf(ring(size), info, gap = 8f), gap = 0f)
     }
 
-    when {
-        settings.minimal -> Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) { ring() }
-        useRow -> Row(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) {
-            ring()
-            Spacer(modifier = GlanceModifier.width(8.dp))
-            info()
-        }
-        else -> Column(
-            modifier = GlanceModifier.fillMaxSize(),
-            horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
-            ring()
-            Spacer(modifier = GlanceModifier.height(6.dp))
-            info()
-        }
+    fun below(rows: List<Part>, ringGap: Float = 6f, rowGap: Float = ROW_GAP_DP): Part? {
+        val info = columnOf(*rows.toTypedArray(), gap = rowGap, align = Alignment.Horizontal.CenterHorizontally)
+        val size = wholePx(min(min(width, MAX_RING_DP), height - info.height - ringGap))
+        if (size < 24f) return null
+        return centered(columnOf(ring(size), info, gap = ringGap, align = Alignment.Horizontal.CenterHorizontally))
     }
+
+    for (count in lines.size downTo 1) {
+        val shown = lines.take(count)
+        val layout = beside(shown, roomy = true) ?: below(shown) ?: beside(shown) ?: beside(shortLines.take(count))
+            ?: below(shown, ringGap = 3f, rowGap = 0f)
+        if (layout != null) return layout
+    }
+    return centered(ring(wholePx(min(min(width, height), MAX_RING_DP))))
 }
