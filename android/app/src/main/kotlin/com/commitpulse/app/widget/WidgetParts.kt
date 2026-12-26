@@ -77,6 +77,13 @@ internal class SystemTextRuler(context: Context) : TextRuler {
     }
 }
 
+/**
+ * Wielkość czcionki w dół do 1/64 sp. Launcher dostaje ją jako liczbę stałoprzecinkową i taką wartość rysuje bez
+ * zaokrąglania, więc mierzymy dokładnie to, co będzie widać. Krojom o stałej szerokości znaku wystarcza różnica
+ * między 5,9999995 a 6 sp, żeby każdy znak był o piksel szerszy.
+ */
+private fun drawnSp(sp: Float): Float = floor(sp * 64) / 64
+
 /** Napis albo rysunek ([text] jest wtedy pusty) i jego rozmiar. */
 internal data class Element(val text: String, val size: Extent)
 
@@ -166,13 +173,14 @@ internal class Metrics(widgetWidth: Dp, widgetHeight: Dp, val fontScale: Float, 
 
     /** Jedna linia tekstu. */
     fun text(text: String, sp: Float, bold: Boolean = false, color: (WidgetTheme) -> Color): Part {
-        val size = ruler.measure(text, sp, bold)
+        val fontSize = drawnSp(sp)
+        val size = ruler.measure(text, fontSize, bold)
         val estimate = Extent(estimateTextWidthDp(text, sp, fontScale), lineHeightDp(sp, fontScale))
         return Part(size, estimate, listOf(Element(text, size))) {
             Text(
                 text = text,
                 style = TextStyle(
-                    fontSize = sp.sp,
+                    fontSize = fontSize.sp,
                     fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
                     color = ColorProvider(color(LocalWidgetTheme.current)),
                 ),
@@ -183,7 +191,8 @@ internal class Metrics(widgetWidth: Dp, widgetHeight: Dp, val fontScale: Float, 
 
     /** Największa czcionka, ale nie większa niż [cap] sp, przy której pogrubiony [text] mieści się w podanym miejscu. */
     fun spToFit(text: String, cap: Float, maxWidth: Float, maxHeight: Float = Float.MAX_VALUE): Float {
-        fun fits(sp: Float) = ruler.measure(text, sp, bold = true).let { it.width <= maxWidth && it.height <= maxHeight }
+        fun fits(sp: Float) =
+            ruler.measure(text, drawnSp(sp), bold = true).let { it.width <= maxWidth && it.height <= maxHeight }
         if (fits(cap)) return cap
         var fitting = 0.5f
         var tooBig = cap

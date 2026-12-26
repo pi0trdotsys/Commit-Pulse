@@ -25,6 +25,8 @@ class WidgetContentTest {
 
     private fun metrics(widthDp: Int, heightDp: Int, fontScale: Float = 1f, font: Font = Font.GOOGLE_SANS) =
         Metrics(widthDp.dp, heightDp.dp, fontScale, density = 2.625f) { text, sp, _ ->
+            // Launcher zapisuje wielkość czcionki z dokładnością do 1/32768 sp. Inną zmierzylibyśmy, a inną narysował.
+            assertEquals("$text: $sp sp", 0f, sp * 32768 % 1f)
             Extent(estimateTextWidthDp(text, sp, fontScale) * font.width, sp * fontScale * font.line)
         }
 
