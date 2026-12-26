@@ -19,6 +19,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Animowany ekran startowy: kwadraty heatmapy zapalają się po kolei i raz pulsują. Na dole jest logo NullPointer Studio (Android 12 i nowsze). Znak studia jest też na końcu zakładki Konto.
 - Nazwy zakładek nie łamią się już w połowie słowa, a przełączniki w „Alertach dodatkowych” mieszczą się w karcie, także przy dużej czcionce.
 - Karta „Ostatnie 14 dni” mieści się na węższych ekranach. Wcześniej ucinała najnowsze dni, z dzisiejszym włącznie.
+- Widget nie ucina już treści, także przy dużej czcionce. Wcześniej w niższych widgetach znikał dół: zmiana tygodniowa w Liczniku, seria w Pierścieniu celu albo kawałek wykresu. Gdy brakuje miejsca, widget pokazuje mniej, ale nic nie jest przycięte.
 - Podgląd widgetu 2×1 w aplikacji mieści się na węższych ekranach. Wcześniej ucinał najnowsze tygodnie.
 - W jasnym motywie widać też wyłączone przełączniki. Wcześniej ich obrys zlewał się z kartą.
 - Na Androidzie 15 i nowszych tytuł nie chowa się już pod zegarem, a w jasnym trybie godzina i bateria są czytelne.
@@ -33,6 +34,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Animated start screen: the squares of the heatmap light up one by one and pulse once. The NullPointer Studio logo is at the bottom (Android 12 and newer). The studio mark is also at the end of the Account tab.
 - Tab names no longer break in the middle of a word, and the switches in “More alerts” fit inside the card, also with a large font.
 - The “Last 14 days” card fits narrower screens. It used to cut off the most recent days, today included.
+- The widget no longer cuts off its content, also with a large font. Shorter widgets used to lose the bottom: the weekly change in Counter, the streak in Goal ring or a part of the chart. When there is not enough room, the widget shows less, but nothing is clipped.
 - The preview of the 2×1 widget in the app fits narrower screens. It used to cut off the most recent weeks.
 - In light mode you can also see switches that are off. Their outline used to blend into the card.
 - On Android 15 and newer the title no longer hides under the clock, and in light mode the clock and the battery are readable.
